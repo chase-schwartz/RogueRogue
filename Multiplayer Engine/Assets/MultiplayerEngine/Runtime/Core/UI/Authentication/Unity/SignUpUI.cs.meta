@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: fdf364058392b874b9da97d1839f335a
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Authentication/Unity/SignUpUI.cs
+  uploadId: 884090

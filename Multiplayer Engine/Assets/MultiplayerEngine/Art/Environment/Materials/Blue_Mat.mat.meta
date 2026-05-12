@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 979aef027a1c86c42a15ce35fce366fa
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Art/Environment/Materials/Blue_Mat.mat
+  uploadId: 884090

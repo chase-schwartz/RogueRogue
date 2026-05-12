@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d60fed739a4ea894289c9620bd43c600
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/UnityServices/Authentication/UnityAuthentication.cs
+  uploadId: 884090

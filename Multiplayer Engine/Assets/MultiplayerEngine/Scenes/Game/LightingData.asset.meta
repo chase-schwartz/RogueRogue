@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 39ea636d3d1e7b843bfa1fe1d1e9a5f8
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 112000000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Scenes/Game/LightingData.asset
+  uploadId: 884090

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 52a2af183bfb9684095b126aeceea2e0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Interfaces/IProfileService.cs
+  uploadId: 884090

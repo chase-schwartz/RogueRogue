@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e75577fba2b0c39438c26356fefff713
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Art/Images/Icons/LICENSE.txt
+  uploadId: 884090

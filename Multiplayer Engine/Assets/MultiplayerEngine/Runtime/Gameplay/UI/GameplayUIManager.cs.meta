@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b7d76f6d98566f847a54b37189fad58b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/UI/GameplayUIManager.cs
+  uploadId: 884090

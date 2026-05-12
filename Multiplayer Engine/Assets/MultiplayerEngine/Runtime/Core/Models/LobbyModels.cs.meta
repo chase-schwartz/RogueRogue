@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: a29a4ffc83f64884583f89180b455edc
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Models/LobbyModels.cs
+  uploadId: 884090

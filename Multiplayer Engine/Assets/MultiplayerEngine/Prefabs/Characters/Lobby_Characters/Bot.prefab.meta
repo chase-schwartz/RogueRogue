@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1639aa9b6fb792c49876fe21f34f5c93
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Characters/Lobby_Characters/Bot.prefab
+  uploadId: 884090

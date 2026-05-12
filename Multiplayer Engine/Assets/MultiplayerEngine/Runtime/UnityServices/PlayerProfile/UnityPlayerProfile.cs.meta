@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 88cb40d8b3c56304c99a611cda5fbcde
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/UnityServices/PlayerProfile/UnityPlayerProfile.cs
+  uploadId: 884090

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: afa98a880bad3e14e9fb2d1a29c08db3
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Lobby/LobbyEmptySlotItem.cs
+  uploadId: 884090

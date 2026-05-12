@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 46ab9e64dbf2a534ba95179b701b82fd
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/UI/PlayerStatsUI.cs
+  uploadId: 884090

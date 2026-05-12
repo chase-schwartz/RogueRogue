@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b87a8a32f0c81e5498d051f2ff176448
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Weapons/MeleeWeapon.cs
+  uploadId: 884090

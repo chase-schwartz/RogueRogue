@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f74c0fdaf1908a143afffb9c58b1721b
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Integrations/Steam/SteamManager.prefab
+  uploadId: 884090

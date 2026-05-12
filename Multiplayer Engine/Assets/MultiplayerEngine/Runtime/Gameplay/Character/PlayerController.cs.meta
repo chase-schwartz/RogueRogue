@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 1f69df270150bd54e8a43a688e3ad7d0
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Character/PlayerController.cs
+  uploadId: 884090

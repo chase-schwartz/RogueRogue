@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: cab3ccfbdd33aea44af57a06923b0e1e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Weapons/WeaponIk.cs
+  uploadId: 884090

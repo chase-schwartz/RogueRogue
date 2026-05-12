@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d73bdf90fd6317c4e8c29809ec1935a7
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/ScriptableObjects/Characters/Male_01.asset
+  uploadId: 884090

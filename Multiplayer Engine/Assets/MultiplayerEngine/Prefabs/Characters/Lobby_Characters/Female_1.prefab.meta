@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: b2623f0717f8d9c4890df2f5659b9a7c
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Characters/Lobby_Characters/Female_1.prefab
+  uploadId: 884090

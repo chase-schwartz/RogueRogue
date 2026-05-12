@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 72f4d55b0d675a4489f2c9952b94fcc3
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 366686
+  packageName: Simple 2D Shine
+  packageVersion: 1.0
+  assetPath: Assets/FunflowerStudio/Simple2DShine/Demo/Materials/FFGraphs_ShineUI.mat
+  uploadId: 884008

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 6c36b0708473f9a4aa1028a9868e005e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/HomeScreen/MainMenuUI.cs
+  uploadId: 884090

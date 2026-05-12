@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 660e5651021915d4d98efc08594c3458
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/UIItems/Lobby/Characer Item.prefab
+  uploadId: 884090

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ec55ee5676c8b4d4badd952abad66205
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Characters/InGame_Characters/Player_Female_1.prefab
+  uploadId: 884090

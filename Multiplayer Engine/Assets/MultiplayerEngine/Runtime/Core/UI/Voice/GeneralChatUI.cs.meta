@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c387662e47e2a644a8394228b2457e57
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Voice/GeneralChatUI.cs
+  uploadId: 884090

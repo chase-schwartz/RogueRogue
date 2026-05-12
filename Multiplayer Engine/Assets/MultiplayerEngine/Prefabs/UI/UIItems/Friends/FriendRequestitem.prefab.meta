@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 567d66f958e9d86459992b9fed0260bb
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/UIItems/Friends/FriendRequestitem.prefab
+  uploadId: 884090

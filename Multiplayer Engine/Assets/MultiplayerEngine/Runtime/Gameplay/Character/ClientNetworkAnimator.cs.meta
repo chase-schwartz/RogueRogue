@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 9f29bc642ef85b444bdf7ab89f4c9d7c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Character/ClientNetworkAnimator.cs
+  uploadId: 884090

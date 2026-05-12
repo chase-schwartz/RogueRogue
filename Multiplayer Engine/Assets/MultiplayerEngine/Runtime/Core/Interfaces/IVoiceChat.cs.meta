@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ab4d6165e035cfc44ac5d23e82f9ef2e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Interfaces/IVoiceChat.cs
+  uploadId: 884090

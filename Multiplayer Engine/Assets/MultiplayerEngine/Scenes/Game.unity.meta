@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e75a58cac4111b64baf02d7de03f0b5e
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Scenes/Game.unity
+  uploadId: 884090

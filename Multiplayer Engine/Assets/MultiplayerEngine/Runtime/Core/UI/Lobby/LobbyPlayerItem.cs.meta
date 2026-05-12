@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d0224057bd260374dbd33f339e9ddaf4
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Lobby/LobbyPlayerItem.cs
+  uploadId: 884090

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 81f37568a540f2d4f8af96d9cefae223
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/UnityServices/ServerLobby/UnityServerLobby.cs
+  uploadId: 884090

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: fd9fd763c702001469d18e027dd30730
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Managers/SessionManager.cs
+  uploadId: 884090

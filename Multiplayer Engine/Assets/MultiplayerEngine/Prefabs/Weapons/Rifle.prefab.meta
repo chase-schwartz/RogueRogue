@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 48c1005c78e5a6f4c8a30ea4998c5224
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Weapons/Rifle.prefab
+  uploadId: 884090

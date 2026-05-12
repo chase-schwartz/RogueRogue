@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 4e5c221c798b94e4d9bc62ce8dd3ea8f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Lobby/LobbyVoiceControlUI.cs
+  uploadId: 884090

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 5b79156b946a49941bae200be888e37b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Friends/FriendRequestItem.cs
+  uploadId: 884090

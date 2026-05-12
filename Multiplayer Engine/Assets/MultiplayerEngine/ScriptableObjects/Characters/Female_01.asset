@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68e62760a18bbdc4c8c6989326f1889f, type: 3}
+  m_Name: Female_01
+  m_EditorClassIdentifier: 
+  characterName: Sarah
+  characterId: 4
+  characterIcon: {fileID: 21300000, guid: 77fc9b748009a7e48a70917248c9fdfe, type: 3}
+  characterPrefab: {fileID: 4946092001298768227, guid: ec55ee5676c8b4d4badd952abad66205, type: 3}
+  characterLobbyPrefab: {fileID: 3889515870196456247, guid: b2623f0717f8d9c4890df2f5659b9a7c, type: 3}
+  stealth: 0.3
+  mobility: 0.121

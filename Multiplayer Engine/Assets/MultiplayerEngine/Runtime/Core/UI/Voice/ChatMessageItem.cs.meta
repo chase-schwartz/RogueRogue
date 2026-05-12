@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 3da794c89655d1844b88276bfae7cfca
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Voice/ChatMessageItem.cs
+  uploadId: 884090

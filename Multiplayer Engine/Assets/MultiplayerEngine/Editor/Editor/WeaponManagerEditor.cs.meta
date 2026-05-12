@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 4cbab6a029966c44791ac8a73f021d4e
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Editor/Editor/WeaponManagerEditor.cs
+  uploadId: 884090

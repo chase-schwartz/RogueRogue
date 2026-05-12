@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 52d243276b86ac5408a916a5db37e953
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/UIItems/Voice/VoiceMemberItem.prefab
+  uploadId: 884090

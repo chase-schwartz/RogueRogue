@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 66eca8b64d0278547963042a4f2eb313
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Characters/Lobby_Characters/Male_1.prefab
+  uploadId: 884090

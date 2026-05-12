@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 06bbd2a80567cd2468dcbec3e83d18af
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Characters/InGame_Characters/Player_Male_1.prefab
+  uploadId: 884090

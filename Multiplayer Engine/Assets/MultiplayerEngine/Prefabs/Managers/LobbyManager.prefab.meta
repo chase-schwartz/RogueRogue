@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1f7f1ee31dcb1b6479f303a7396279a1
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Managers/LobbyManager.prefab
+  uploadId: 884090

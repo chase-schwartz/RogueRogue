@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: f5c264da73af2e34caf7546316ddfd3f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Managers/PlayerProfileManager.cs
+  uploadId: 884090

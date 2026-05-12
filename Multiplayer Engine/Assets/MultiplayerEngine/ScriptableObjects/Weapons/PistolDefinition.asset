@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fda333ac83e144bb9c3493b5cdf887, type: 3}
+  m_Name: PistolDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Ignitives.MultiplayerEngine.ShooterWeaponDefinition
+  weaponId: Pistol
+  displayName: Glock 18
+  icon: {fileID: 21300000, guid: c2e205eba8f1ac1459fd2508d128a43c, type: 3}
+  fireRate: 0.18
+  projectileSpeed: 700
+  firingMode: 1
+  pelletCount: 1
+  spreadAngle: 0
+  adsSpreadMultiplier: 0.65
+  damageMultiplier: 0.7
+  headshotMultiplier: 1
+  magazineSize: 17
+  reserveAmmo: 68
+  reloadDuration: 1.1
+  heldMoveSpeedMultiplier: 1
+  recoilPattern:
+  - {x: 0, y: 0.07}
+  - {x: 0.035, y: 0.18}
+  - {x: -0.025, y: 0.27}
+  - {x: 0.02, y: 0.34}
+  recoilHipfireMultiplier: 1
+  recoilAdsMultiplier: 0.55
+  recoilTailClimb: 0.0264
+  recoilTailWiggle: 0.08096
+  bloomHipfirePerShot: 0.047039997
+  bloomAdsPerShot: 0.006
+  maxBloom: 0.401625
+  maxAdsBloom: 0.1
+  recoilRecoveryRate: 10
+  recoilResetDelay: 0.18
+  gunfireAudioClip: {fileID: 0}
+  reloadAudioClip: {fileID: 0}

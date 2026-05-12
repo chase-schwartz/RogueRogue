@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d61b3f17ab5503045b1a57c84dfd8f20
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/UIItems/Lobby/Lobby Player Item
+    (Empty).prefab
+  uploadId: 884090

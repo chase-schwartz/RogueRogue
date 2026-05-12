@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 34969afd0a4171c478816ca62ed66084
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Character/HealthManager.cs
+  uploadId: 884090

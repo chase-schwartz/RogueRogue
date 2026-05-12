@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4f00f9ee70612f241b9f479717fed7eb
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/UIItems/Friends/FriendOptions.prefab
+  uploadId: 884090

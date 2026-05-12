@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 54742a81d78d3a549a85ffdfa9c5bfdb
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Interaction/Door.cs
+  uploadId: 884090

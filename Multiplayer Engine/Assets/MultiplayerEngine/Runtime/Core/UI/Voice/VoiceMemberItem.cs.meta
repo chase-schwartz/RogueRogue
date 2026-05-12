@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 5de2ce22ed5f3ce43b96fc181f9fe106
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Voice/VoiceMemberItem.cs
+  uploadId: 884090

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fda333ac83e144bb9c3493b5cdf887, type: 3}
+  m_Name: RifleDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Ignitives.MultiplayerEngine.ShooterWeaponDefinition
+  weaponId: Rifle
+  displayName: M4A4
+  icon: {fileID: 21300000, guid: b2f715c4b423a0d4f8468d6567ea8b21, type: 3}
+  fireRate: 0.095
+  projectileSpeed: 900
+  firingMode: 0
+  pelletCount: 1
+  spreadAngle: 0
+  adsSpreadMultiplier: 0.65
+  damageMultiplier: 0.8
+  headshotMultiplier: 1
+  magazineSize: 30
+  reserveAmmo: 90
+  reloadDuration: 1.5
+  heldMoveSpeedMultiplier: 1
+  recoilPattern:
+  - {x: 0, y: 0.12584}
+  - {x: 0.066240005, y: 0.28314}
+  - {x: 0.1656, y: 0.45617002}
+  - {x: 0.088319995, y: 0.64492995}
+  - {x: -0.088319995, y: 0.825825}
+  - {x: -0.19872001, y: 0.983125}
+  - {x: -0.088319995, y: 1.124695}
+  - {x: 0.110400006, y: 1.2741301}
+  - {x: 0.22080001, y: 1.4314301}
+  - {x: 0.055200003, y: 1.573}
+  recoilHipfireMultiplier: 1.2
+  recoilAdsMultiplier: 0.5
+  recoilTailClimb: 0.07865
+  recoilTailWiggle: 0.23276
+  bloomHipfirePerShot: 0.09407999
+  bloomAdsPerShot: 0.009
+  maxBloom: 1.33875
+  maxAdsBloom: 0.22
+  recoilRecoveryRate: 8
+  recoilResetDelay: 0.22
+  gunfireAudioClip: {fileID: 0}
+  reloadAudioClip: {fileID: 0}

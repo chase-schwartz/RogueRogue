@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 61e675450500f61448606510b31c4fbe
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Interfaces/ILobby.cs
+  uploadId: 884090

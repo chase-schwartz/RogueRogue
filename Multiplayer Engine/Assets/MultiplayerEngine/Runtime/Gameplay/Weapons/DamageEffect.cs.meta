@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8636b7980e13e6845bb0a10806a4d6d8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Weapons/DamageEffect.cs
+  uploadId: 884090

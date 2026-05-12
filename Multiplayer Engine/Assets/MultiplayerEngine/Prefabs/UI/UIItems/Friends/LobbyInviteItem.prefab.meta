@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 314059190b71e494d836d12bf817e6fd
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/UIItems/Friends/LobbyInviteItem.prefab
+  uploadId: 884090

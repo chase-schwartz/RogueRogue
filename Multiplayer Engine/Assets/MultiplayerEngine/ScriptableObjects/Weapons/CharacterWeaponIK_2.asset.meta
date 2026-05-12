@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f885433d534cd324781a55e2cd477d86
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/ScriptableObjects/Weapons/CharacterWeaponIK_2.asset
+  uploadId: 884090

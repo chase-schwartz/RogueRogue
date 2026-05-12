@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c485ba866b275144caf4e86b4fd55069
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Steam/Authentication/SteamAuthentication.cs
+  uploadId: 884090

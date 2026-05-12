@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fda333ac83e144bb9c3493b5cdf887, type: 3}
+  m_Name: SMGDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Ignitives.MultiplayerEngine.ShooterWeaponDefinition
+  weaponId: SMG
+  displayName: P90
+  icon: {fileID: 21300000, guid: d1ba6334fdd9c754fa80f51a049fd403, type: 3}
+  fireRate: 0.06
+  projectileSpeed: 800
+  firingMode: 0
+  pelletCount: 1
+  spreadAngle: 0
+  adsSpreadMultiplier: 0.65
+  damageMultiplier: 0.6
+  headshotMultiplier: 1
+  magazineSize: 50
+  reserveAmmo: 150
+  reloadDuration: 1.4
+  heldMoveSpeedMultiplier: 1
+  recoilPattern:
+  - {x: 0, y: 0.102960005}
+  - {x: 0.09199999, y: 0.24024}
+  - {x: 0.207, y: 0.3861}
+  - {x: 0.069, y: 0.5577}
+  - {x: -0.138, y: 0.75504}
+  - {x: -0.253, y: 0.9266401}
+  - {x: -0.09199999, y: 1.09824}
+  - {x: 0.18399999, y: 1.26984}
+  - {x: 0.2875, y: 1.4414399}
+  - {x: 0.09199999, y: 1.6130401}
+  recoilHipfireMultiplier: 1.35
+  recoilAdsMultiplier: 0.55
+  recoilTailClimb: 0.0924
+  recoilTailWiggle: 0.28704
+  bloomHipfirePerShot: 0.13552
+  bloomAdsPerShot: 0.012
+  maxBloom: 1.9635
+  maxAdsBloom: 0.28
+  recoilRecoveryRate: 7.5
+  recoilResetDelay: 0.2
+  gunfireAudioClip: {fileID: 0}
+  reloadAudioClip: {fileID: 0}

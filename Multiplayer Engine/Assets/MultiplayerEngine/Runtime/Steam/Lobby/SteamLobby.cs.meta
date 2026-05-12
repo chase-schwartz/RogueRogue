@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 32d9cc6a5edaf7140a6b04207f133005
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Steam/Lobby/SteamLobby.cs
+  uploadId: 884090

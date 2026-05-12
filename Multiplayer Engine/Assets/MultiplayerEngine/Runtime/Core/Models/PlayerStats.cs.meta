@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bc7df762a53ce4f4d807353efe281396
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Models/PlayerStats.cs
+  uploadId: 884090

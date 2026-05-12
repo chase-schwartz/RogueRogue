@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 596a5bb275e5abb4eacdf0e3fd883903
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/AuthenticationUI.prefab
+  uploadId: 884090

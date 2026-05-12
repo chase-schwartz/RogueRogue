@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d3b170360a0b2e34c8696b2f21e1031f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Utility/SingletonMonoBehaviour.cs
+  uploadId: 884090

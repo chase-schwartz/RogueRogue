@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 40db3173a05ae3242b1c182a09b0a183
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Art/Models/Characters/Animations/ThirdPersonAnimator.controller
+  uploadId: 884090

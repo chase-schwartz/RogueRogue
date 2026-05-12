@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 835610236d5d7a24aac26984e098abc4
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Interfaces/IAuthService.cs
+  uploadId: 884090

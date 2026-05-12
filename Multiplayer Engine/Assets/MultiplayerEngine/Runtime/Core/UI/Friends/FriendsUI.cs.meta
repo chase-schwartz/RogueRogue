@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8eb311db97e44ef4eacca9cd85995785
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/UI/Friends/FriendsUI.cs
+  uploadId: 884090

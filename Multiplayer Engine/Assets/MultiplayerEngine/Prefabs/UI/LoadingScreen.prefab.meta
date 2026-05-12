@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 8b9cbc5bcb04e6b49bc9fff90d0eef89
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/UI/LoadingScreen.prefab
+  uploadId: 884090

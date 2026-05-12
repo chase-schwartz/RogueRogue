@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 2d525016d5173e647b69c3515238d560
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Managers/FriendsManager.prefab
+  uploadId: 884090

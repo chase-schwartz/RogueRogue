@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Engine Pro - Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --sidebar-bg: #f5f5f5;
+            --border-color: #e5e5e5;
+            --accent-color: #2563eb;
+            --code-bg: #f3f4f6;
+            --hover-bg: #eaeaea;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --sidebar-bg: #1e293b;
+            --border-color: #334155;
+            --accent-color: #3b82f6;
+            --code-bg: #1e293b;
+            --hover-bg: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .nav-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px;
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 10px 15px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: var(--hover-bg);
+            opacity: 1;
+        }
+
+        .nav-item.active {
+            background-color: var(--accent-color);
+            color: white;
+            opacity: 1;
+            font-weight: 500;
+        }
+
+        .theme-toggle {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        /* Sidebar Links - Glassmorphism */
+        .sidebar-links {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-link svg,
+        .sidebar-link .link-icon {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .link-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .link-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .link-subtitle {
+            font-weight: 400;
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        .sidebar-link.discord {
+            background: rgba(88, 101, 242, 0.25);
+            color: #7289da;
+        }
+
+        [data-theme="dark"] .sidebar-link.discord {
+            background: rgba(88, 101, 242, 0.3);
+            color: #a4b0f5;
+        }
+
+        .sidebar-link.discord:hover {
+            background: rgba(88, 101, 242, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.3);
+        }
+
+        .sidebar-link.asset-store {
+            background: rgba(0, 0, 0, 0.08);
+            color: #1a1a1a;
+        }
+
+        [data-theme="dark"] .sidebar-link.asset-store {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .sidebar-link.asset-store:hover {
+            background: rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="dark"] .sidebar-link.asset-store:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .sidebar-link.website {
+            background: rgba(16, 185, 129, 0.2);
+            color: #059669;
+        }
+
+        [data-theme="dark"] .sidebar-link.website {
+            background: rgba(16, 185, 129, 0.25);
+            color: #34d399;
+        }
+
+        .sidebar-link.website:hover {
+            background: rgba(16, 185, 129, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        /* Theme Toggle with Icons */
+        .theme-icon {
+            font-size: 1.2rem;
+        }
+
+        .theme-icon.sun {
+            color: #f59e0b;
+        }
+
+        .theme-icon.moon {
+            color: #6366f1;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-color);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Main Content - Full width for scrollbar at edge */
+        .main-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+        }
+
+        /* Inner content wrapper - centered with max-width */
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 60px;
+        }
+
+        /* Scrollbar Styling - Webkit (Chrome, Safari, Edge) */
+        .main-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .main-content::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+
+        .main-content::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .main-content::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+            background-clip: padding-box;
+        }
+
+        .markdown-body {
+            line-height: 1.6;
+        }
+
+        .markdown-body h1,
+        .markdown-body h2,
+        .markdown-body h3 {
+            margin-top: 1.5em;
+            margin-bottom: 0.8em;
+            color: var(--text-color);
+        }
+
+        .markdown-body h1 {
+            font-size: 2.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+        }
+
+        .markdown-body h2 {
+            font-size: 1.8rem;
+        }
+
+        .markdown-body p {
+            margin-bottom: 1.2em;
+        }
+
+        .markdown-body code {
+            background-color: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        .markdown-body pre {
+            background-color: var(--code-bg);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 1.5em;
+        }
+
+        .markdown-body pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        .markdown-body blockquote {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 16px;
+            margin-left: 0;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        .markdown-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5em;
+        }
+
+        .markdown-body th,
+        .markdown-body td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+
+        .markdown-body th {
+            background-color: var(--code-bg);
+        }
+
+        .markdown-body img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 1em 0;
+        }
+
+        .markdown-body hr {
+            margin-top: 2em;
+            margin-bottom: 1.5em;
+            border: none;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .nav-list {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 0;
+            }
+
+            .nav-item {
+                white-space: nowrap;
+            }
+
+            .theme-toggle {
+                display: none;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            Multiplayer Engine Pro
+        </div>
+        <ul class="nav-list" id="navList">
+            <!-- Generated by JS -->
+        </ul>
+        <div class="sidebar-links">
+            <a href="https://discord.gg/59cFVYavpd" target="_blank" class="sidebar-link discord">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                </svg>
+                <div class="link-text">
+                    <span class="link-title">Join Discord</span>
+                    <span class="link-subtitle">Ignitive Labs Community</span>
+                </div>
+            </a>
+            <a href="https://assetstore.unity.com/packages/templates/packs/multiplayer-engine-pro-203992"
+                target="_blank" class="sidebar-link asset-store">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M10.4 17.8l-6.2-6.2 1.8-1.8 4.4 4.4 8.4-8.4 1.8 1.8-10.2 10.2zm1.6-17.8c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12zm0 22c-5.5 0-10-4.5-10-10s4.5-10 10-10 10 4.5 10 10-4.5 10-10 10z" />
+                </svg>
+                <div class="link-text">
+                    <span class="link-title">Asset Store</span>
+                    <span class="link-subtitle">Multiplayer Engine Pro</span>
+                </div>
+            </a>
+            <a href="https://Ignitivelabs.net" target="_blank" class="sidebar-link website">
+                <span class="link-icon">🔥</span>
+                <div class="link-text">
+                    <span class="link-title">Website</span>
+                    <span class="link-subtitle">Ignitive Labs</span>
+                </div>
+            </a>
+        </div>
+        <div class="theme-toggle">
+            <span class="theme-icon sun">☀️</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="themeSwitch">
+                <span class="slider"></span>
+            </label>
+            <span class="theme-icon moon">🌙</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="content-wrapper">
+            <div id="content" class="markdown-body">
+                <!-- Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+    =====================================================
+    DOCS CONTENT - PASTE YOUR MARKDOWN BELOW
+    PASTE INSIDE THE <script> TAGS
+    NO NEED TO ESCAPE BACKTICKS OR QUOTES!
+    =====================================================
+    -->
+
+    <script type="text/markdown" id="doc-intro" data-title="Introduction">
+# Multiplayer Engine Pro
+
+## 🎮 Build Co-op Games Faster
+
+**Multiplayer Engine Pro** is a complete multiplayer solution for Unity. Whether you're building a survival horror with friends, a co-op puzzle adventure, or a team-based action game — we've got you covered.
+
+---
+
+## ⚡ One-Click Backend Switch
+
+Switch between **Unity Services** and **Steam** with a single click.
+
+-   **No code changes required**
+-   **No prefab swaps**
+-   **No manual configuration**
+
+Just click, and your entire multiplayer stack adapts automatically.
+
+`Tools > Multiplayer Engine > Switch Backend`
+
+That's it. Your authentication, lobbies, friends, voice chat, and networking all switch seamlessly.
+
+---
+
+## 🚀 What's Included
+
+| Feature | Description |
+| :--- | :--- |
+| **Authentication** | Unity Sign-In or Steam auto-login. |
+| **Lobby System** | Create, join, browse public lobbies. Password protection included. |
+| **Friends System** | Add friends, see online status, invite to games. |
+| **Voice Chat** | Vivox (Unity) or Steam Voice with proximity support. |
+| **Text Chat** | In-lobby and in-game messaging. |
+| **Character Selection** | Pre-game character picker with stats preview. |
+| **Third-Person Controller** | Movement, jumping, camera — ready to play. |
+| **Weapon System** | Shooter and melee weapons with IK. |
+| **Interaction System** | Pickable items, doors, switches. |
+| **Player Profiles** | Display names, avatars, custom stats. |
+
+---
+
+## 🎯 Built for Co-op
+
+Every system is optimized for **cooperative multiplayer**:
+
+-   **Shared lobbies** where friends gather before the action.
+-   **Voice chat** so teams can strategize.
+-   **Character selection** so everyone picks their role.
+-   **Synchronized gameplay** with Netcode for GameObjects.
+
+---
+
+## 🛠️ Developer-Friendly
+
+-   **Clean, documented code** — easy to extend.
+-   **Modular architecture** — use what you need.
+-   **Event-driven systems** — subscribe and react.
+-   **ScriptableObject configs** — no hardcoded values.
+
+---
+
+## 💬 Support
+
+-   **Documentation:** Comprehensive guides included.
+-   **Discord:** Active community support.
+-   **Updates:** Regular improvements and fixes.
+    </script>
+
+    <script type="text/markdown" id="doc-demo" data-title="Demo Scene Setup">
+# 🎮 Demo Scene Quick Setup
+
+> **💡 Purpose:** Get the included demo scene running in under 5 minutes.
+
+---
+
+## Step 1: Select Backend
+
+**Menu:** `Tools > Multiplayer Engine > Switch Backend`
+
+Click **Unity Services** or **Steam** button.
+
+---
+
+## Step 2: Configure Services
+
+### If Unity Services:
+
+1.  **Link Project:**
+    -   `Edit > Project Settings > Services`
+    -   Click "Link Project" and select/create a Unity Dashboard project.
+
+2.  **Enable Services in Dashboard:**
+    -   Go to [dashboard.unity3d.com](https://dashboard.unity3d.com)
+    -   Select your project.
+    -   Enable: **Authentication**, **Lobby**, **Relay**, **Cloud Save**, **Vivox**, **Friends**.
+
+3.  **NetworkManager:**
+    -   Already configured with `UnityTransport`.
+    -   No changes needed.
+
+---
+
+### If Steam:
+
+1.  **Create `steam_appid.txt`:**
+    -   Create a text file named exactly `steam_appid.txt`.
+    -   Put it in your **project root folder** (same level as `Assets/` folder).
+    -   Inside the file, write only: `480` (Valve's test App ID).
+
+    ```
+    📁 YourProject/
+    ├── 📁 Assets/
+    ├── 📁 Library/
+    ├── 📁 Packages/
+    └── 📄 steam_appid.txt  <-- HERE
+    ```
+
+2.  **Enable SteamManager:**
+    -   In the demo scene, find and **enable** the `SteamManager` GameObject (it may be disabled by default).
+
+3.  **NetworkManager Transport:**
+    -   Select the `NetworkManager` GameObject.
+    -   Ensure `SteamNetworkingSocketsTransport` is attached.
+    -   In `NetworkManager` component, set **Network Transport** to the `SteamNetworkingSocketsTransport` component.
+
+4.  **Run Steam Client:**
+    -   Steam desktop app must be running before you hit Play.
+
+---
+
+## Step 3: Play!
+
+1.  Open the demo scene: `Assets/MultiplayerEngine/Scenes/Menu` (or your menu scene).
+2.  Hit **Play**.
+3.  Sign in (Unity) or auto-login (Steam).
+4.  Create or join a lobby.
+5.  Start the game!
+
+---
+
+## Quick Reference
+
+| Backend | Transport | Extra Setup |
+| :--- | :--- | :--- |
+| Unity Services | `UnityTransport` | Link project + enable services in Dashboard |
+| Steam | `SteamNetworkingSocketsTransport` | `steam_appid.txt` + enable `SteamManager` + Steam running |
+
+---
+
+## Troubleshooting
+
+| Issue | Solution |
+| :--- | :--- |
+| "Steam not initialized" | Ensure `steam_appid.txt` exists in project root and Steam client is running. |
+| "Relay connection failed" | Check Unity Dashboard that Relay service is enabled. |
+| "Authentication failed" | Verify Authentication service is enabled in Dashboard. |
+| No backend active | Use `Tools > Multiplayer Engine > Switch Backend` to select one. |
+
+    </script>
+
+    <script type="text/markdown" id="doc-getting-started" data-title="Getting Started">
+# 🚀 Getting Started Guide
+
+> **💡 Overview:** This guide walks you through setting up Multiplayer Engine Lite from scratch — backend selection, cloud configuration, lobby setup, network managers, and game scene character/weapon setup.
+
+---
+
+## 1. 🔧 Backend Selection
+
+The asset supports two backend services. **Only one can be active at a time.**
+
+### How to Switch Backend
+
+**Menu:** `Tools > Multiplayer Engine > Switch Backend`
+
+This opens the **Welcome Window** on the Backend Selection page.
+
+| Backend | When to Use |
+| :--- | :--- |
+| **Unity Services** | Cross-platform, Unity's cloud infrastructure (Relay, Lobby, Friends, Vivox, Cloud Save). |
+| **Steam** | PC-only via Steamworks.NET. Uses Steam's networking, friends, and voice. |
+
+### What Happens When You Click
+
+-   **Unity Services:** Installs `com.unity.services.multiplayer`, `com.unity.services.friends`, `com.unity.services.authentication`, `com.unity.services.cloudsave`, `com.unity.services.vivox`. Adds `UNITY_SERVICES` define.
+-   **Steam:** Installs `Steamworks.NET`. Adds `STEAM_SERVICES` define.
+
+---
+
+## 2. ☁️ Cloud Configuration
+
+### Unity Services Setup
+
+1.  Go to [Unity Dashboard](https://dashboard.unity3d.com/).
+2.  Create or select your project.
+3.  Enable these services:
+    -   **Authentication**
+    -   **Lobby**
+    -   **Relay**
+    -   **Cloud Save**
+    -   **Vivox** (for voice chat)
+    -   **Friends**
+4.  In Unity Editor: `Edit > Project Settings > Services` → Link your project.
+
+### Steam Setup
+
+1.  Go to [Steamworks Partner](https://partner.steamgames.com/).
+2.  Create your app and get your **App ID**.
+3.  Create a file named `steam_appid.txt` in your project's root folder (next to Assets).
+4.  Put ONLY your App ID number inside (e.g., `480` for testing).
+5.  Ensure Steam client is running when testing.
+
+---
+
+## 3. 🏛️ Main Menu Scene Setup
+
+### Required Manager Prefabs
+
+Drag these from `Prefabs/Managers/` into your scene:
+
+| Prefab | Script | Required |
+| :--- | :--- | :--- |
+| `AuthenticationManager.prefab` | `AuthenticationManager.cs` | ✅ Yes |
+| `LobbyManager.prefab` | `LobbyManager.cs` | ✅ Yes |
+| `ProfileManager.prefab` | `PlayerProfileManager.cs` | ✅ Yes |
+| `SessionManager.prefab` | `SessionManager.cs` | ✅ Yes |
+| `FriendsManager.prefab` | `FriendsManager.cs` | ⚪ Optional |
+| `VoiceManager.prefab` | `VoiceManager.cs` | ⚪ Optional |
+
+### Required UI Prefabs
+
+Drag these from `Prefabs/UI/` into a Canvas:
+
+| Prefab | Script | Required |
+| :--- | :--- | :--- |
+| `AuthenticationUI.prefab` | `AuthenticationUI.cs`, `SignInUI.cs`, `SignUpUI.cs`, `SetPlayerProfileUI.cs` | ✅ Yes |
+| `HomeScreenUI.prefab` | `MainMenuUI.cs`, `MultiplayerMenuUI.cs` | ✅ Yes |
+| `LobbyUI.prefab` | `LobbyUI.cs`, `LobbyCharacterSelection.cs` | ✅ Yes |
+| `PlayerProfileUI.prefab` | `PlayerProfileUI.cs`, `EditPlayerProfileUI.cs` | ⚪ Optional |
+| `FriendsPanel.prefab` | `FriendsUI.cs`, `AddFriends.cs` | ⚪ Optional |
+
+### Required Utility Scripts
+
+| Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `LoadingScreen.cs` | Shows loading progress during transitions. | ✅ Yes |
+| `LoadingIcon.cs` | Animated loading spinner. | ⚪ Optional |
+
+---
+
+## 4. 🌐 Network Managers
+
+### For Unity Services
+
+| Component | Required |
+| :--- | :--- |
+| `NetworkManager` (Netcode for GameObjects) | ✅ Yes |
+| `UnityTransport` | ✅ Yes |
+
+### For Steam
+
+| Prefab/Component | Script | Required |
+| :--- | :--- | :--- |
+| `SteamManager.prefab` (from `Integrations/Steam/`) | `SteamManager.cs` | ✅ Yes |
+| `SteamNetworkingSocketsTransport.cs` | Attach to NetworkManager GameObject | ✅ Yes |
+
+### NetworkManager Setup
+
+1.  Create an empty GameObject named `NetworkManager`.
+2.  Add `NetworkManager` component.
+3.  Add transport:
+    -   Unity: Add `UnityTransport` component.
+    -   Steam: Add `SteamNetworkingSocketsTransport` component.
+4.  Register all networked prefabs in `NetworkManager > NetworkPrefabs`.
+
+---
+
+## 5. 🎮 Game Scene Setup
+
+### Required Scene Components
+
+| Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `SpawnManager.cs` | Spawns player characters at spawn points. | ✅ Yes |
+
+**SpawnManager Setup:**
+1.  Create an empty GameObject.
+2.  Add `SpawnManager` component.
+3.  Create empty child GameObjects at spawn positions.
+4.  Assign them to `SpawnManager > Spawn Points` array.
+
+---
+
+## 6. 🧍 Character Prefab Setup
+
+### Required Components
+
+| Component/Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `NetworkObject` | Netcode identity. | ✅ Yes |
+| `PlayerController.cs` | Handles interaction, object pickup, HUD initialization. | ✅ Yes |
+| `ThirdPersonController.cs` | Movement, jumping, camera control. | ✅ Yes |
+| `InputManager` (or PlayerInput) | Handles input. | ✅ Yes |
+| `ClientNetworkTransform.cs` | Syncs position/rotation (client authority). | ✅ Yes |
+| `ClientNetworkAnimator.cs` | Syncs animations (client authority). | ✅ Yes |
+| `Animator` | Humanoid animator controller. | ✅ Yes |
+| `CharacterController` | Unity's built-in character movement. | ✅ Yes |
+| `Cinemachine` (Virtual Camera) | Third-person camera follow. | ✅ Yes |
+
+### Optional Components
+
+| Component/Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `HealthManager.cs` | Health system, damage, death. | ⚪ Optional |
+| `WeaponManager.cs` | Weapon handling, aiming, IK. | ⚪ Optional |
+| `PlayerStatsUI.cs` | Floating name/health above player. | ⚪ Optional |
+
+### Character Prefab Hierarchy Example
+```
+PlayerCharacter (NetworkObject, PlayerController, ThirdPersonController, InputManager, CharacterController, ClientNetworkTransform)
+├── Model (Animator, ClientNetworkAnimator)
+│   ├── Armature
+│   │   ├── Hips
+│   │   └── ... (bones)
+│   └── Mesh
+├── CameraRoot (empty transform for camera follow)
+├── GroundCheck (empty transform at feet)
+└── PlayerStatsUI (Canvas with name/health display)
+```
+
+---
+
+## 7. 🔫 Weapon System Setup
+
+### Weapon Manager
+
+| Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `WeaponManager.cs` | Main weapon controller on character. | ✅ Yes (if using weapons) |
+| `WeaponIk` (ScriptableObject) | Stores IK data for each weapon. | ✅ Yes (if using weapons) |
+
+### Shooter Weapon (Gun)
+
+| Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `ShooterWeapon.cs` | Gun logic (shooting, ammo, raycast). | ✅ Yes |
+| `Pickable.cs` | Makes weapon pickable from ground. | ✅ Yes |
+
+**ShooterWeapon Setup:**
+1.  Create weapon prefab with `NetworkObject`.
+2.  Add `ShooterWeapon` component.
+3.  Add `Pickable` component.
+4.  Assign:
+    -   `GunModel` (the visual mesh/transform)
+    -   `RightHand`, `LeftHand` (IK targets)
+    -   `RightHandHint`, `LeftHandHint` (elbow hints)
+    -   `Muzzle` (spawn point for bullets/VFX)
+
+### Melee Weapon
+
+| Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `MeleeWeapon.cs` | Melee attack logic. | ✅ Yes |
+| `Pickable.cs` | Makes weapon pickable. | ✅ Yes |
+
+### WeaponIk ScriptableObject
+
+**Location:** `ScriptableObjects/Weapons/CharacterWeaponIK.asset`
+
+This stores IK positions for each weapon. Each entry has:
+-   `WeaponId` — matches `ShooterWeapon.WeaponId`
+-   `holdTransform` — weapon position when not aiming
+-   `aimTransform` — weapon position when aiming
+-   `rightHandIK`, `leftHandIK` — hand positions when holding
+-   `rightHandAimIK`, `leftHandAimIK` — hand positions when aiming
+
+---
+
+## 8. 🎯 Interaction System
+
+### Interactable Objects
+
+| Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `Interactable.cs` | Base class for any interactable object. | ✅ Yes |
+| `Pickable.cs` | Objects that can be picked up. | ⚪ Optional |
+| `Door.cs` | Networked door that opens/closes. | ⚪ Optional |
+| `DoorSwitch.cs` | Switch that triggers a door. | ⚪ Optional |
+
+**Interactable Setup:**
+1.  Add a Collider (trigger or non-trigger).
+2.  Add `Interactable` (or derived script like `Pickable`, `Door`).
+3.  Assign UI tooltip prefab if desired.
+
+---
+
+## 9. 📺 Gameplay UI
+
+### GameplayUIManager
+
+| Script | Purpose | Required |
+| :--- | :--- | :--- |
+| `GameplayUIManager.cs` | Manages in-game HUD (health bar, weapon display). | ⚪ Optional |
+
+**Located in:** `Runtime/Gameplay/UI/`
+
+---
+
+## 10. 📦 CharacterData ScriptableObject
+
+**Location:** `ScriptableObjects/Characters/`
+
+| Field | Purpose |
+| :--- | :--- |
+| `CharacterId` | Unique ID for this character. |
+| `CharacterName` | Display name. |
+| `CharacterIcon` | Sprite for UI/lobby. |
+| `CharacterPrefab` | Networked prefab to spawn in-game. |
+| `CharacterLobbyPrefab` | Preview prefab for lobby selection. |
+| `Stealth`, `Mobility` | Stats for character selection UI. |
+
+### Adding a New Character
+1.  Create a new `CharacterData` asset (`Create > Multiplayer Engine > Character Data`).
+2.  Fill in all fields.
+3.  Add the networked prefab to `NetworkManager > NetworkPrefabs`.
+4.  Add the `CharacterData` to `PlayerProfileManager > Character Data` list.
+
+---
+
+## 11. 📐 Setup Checklist
+
+### Main Menu Scene
+- [ ] All Manager prefabs in scene
+- [ ] All UI prefabs in Canvas
+- [ ] `LoadingScreen` in scene
+- [ ] NetworkManager with correct transport
+- [ ] (Steam only) `SteamManager` prefab in scene
+
+### Game Scene
+- [ ] `SpawnManager` with spawn points assigned
+- [ ] NetworkManager (will persist from menu via DontDestroyOnLoad)
+
+### Character Prefab
+- [ ] `NetworkObject` attached
+- [ ] `PlayerController`, `ThirdPersonController` attached
+- [ ] `ClientNetworkTransform`, `ClientNetworkAnimator` attached
+- [ ] Registered in `NetworkManager > NetworkPrefabs`
+- [ ] Added to `CharacterData` and `PlayerProfileManager`
+
+### Weapon Prefab
+- [ ] `NetworkObject` attached
+- [ ] `ShooterWeapon` or `MeleeWeapon` attached
+- [ ] `Pickable` attached
+- [ ] Entry in `WeaponIk` ScriptableObject
+- [ ] Registered in `NetworkManager > NetworkPrefabs`
+
+---
+
+## 12. 📐 Visual Flow
+
+```mermaid
+graph TD
+    Start[Open Unity Project] --> Backend[Switch Backend Tool]
+    
+    Backend --> UnityCloud[Unity: Enable Services in Dashboard]
+    Backend --> SteamID[Steam: Add steam_appid.txt]
+    
+    UnityCloud --> MainMenu[Setup Main Menu Scene]
+    SteamID --> MainMenu
+    
+    MainMenu --> Managers[Add Manager Prefabs]
+    MainMenu --> UI[Add UI Prefabs]
+    MainMenu --> Network[Setup NetworkManager + Transport]
+    
+    Network --> GameScene[Setup Game Scene]
+    GameScene --> Spawner[Add SpawnManager + Spawn Points]
+    
+    Spawner --> Character[Create Character Prefab]
+    Character --> CharScripts[Add PlayerController, ThirdPersonController, etc.]
+    Character --> NetComps[Add NetworkObject, ClientNetworkTransform]
+    Character --> Register[Register in NetworkManager]
+    
+    Register --> Weapon[Create Weapon Prefabs]
+    Weapon --> WeaponIK[Setup WeaponIK ScriptableObject]
+    
+    WeaponIK --> Test[Test in Editor]
+    Test --> Build[Build and Deploy!]
+```
+
+    </script>
+
+    <script type="text/markdown" id="doc-auth" data-title="Authentication">
+# 🔐 Authentication System
+
+> **💡 Overview:** The **Authentication System** handles user sign-in, sign-up, and profile setup. It supports both **Unity Services** (email/password) and **Steam** (automatic) authentication flows.
+
+---
+
+## 1. 🏗️ Overview
+
+The system relies on a few key components to manage user authentication:
+
+-   **IAuthService:** Manager-level interface for authentication operations. UI scripts resolve this via `ServiceLocator` instead of using direct Singleton access.
+-   **AuthenticationUI:** The visual interface for auth screens.
+-   **AuthenticationManager:** The concrete implementation handling auth flow and service calls.
+-   **SignInUI:** Handles the sign-in form (Unity only).
+-   **SignUpUI:** Handles the sign-up form (Unity only).
+-   **SetPlayerProfileUI:** Profile setup after first login (Unity only).
+
+---
+
+## 2. 🖥️ Authentication UI (`AuthenticationUI.cs`)
+
+**Script:** `AuthenticationUI.cs`
+
+This is the main auth container. It appears automatically on game start.
+
+### 🖱️ User Interactions
+
+| UI Element | Action | Platform |
+| :--- | :--- | :--- |
+| **Retry Button** | Retries authentication after an error. | All |
+| **Switch to Sign Up** | Navigates to the sign-up form. | **Unity Only** |
+| **Switch to Sign In** | Navigates to the sign-in form. | **Unity Only** |
+
+### 📱 Visual Elements
+
+-   **Loading Panel:** Spinner with "Signing in..." message.
+-   **Error Panel:** Displays auth errors with retry option.
+-   **Sign In Panel:** Email/password login form.
+-   **Sign Up Panel:** Account creation form.
+-   **Profile Setup Panel:** First-time profile configuration.
+
+---
+
+## 3. 👤 Sign In UI (`SignInUI.cs`)
+
+**Script:** `SignInUI.cs`
+
+Handles the email/password sign-in flow. Only active in Unity Services builds.
+
+### 🖱️ Interactions
+
+| UI Element | Action | Validation |
+| :--- | :--- | :--- |
+| **Email Field** | Enter email address. | Required |
+| **Password Field** | Enter password. | Min 8 characters |
+| **Sign In Button** | Submits credentials. | Enabled when valid |
+| **Google Button** | Social sign-in (placeholder). | — |
+| **Apple Button** | Social sign-in (placeholder). | — |
+| **Steam Button** | Social sign-in (placeholder). | — |
+| **Switch to Sign Up** | Navigate to registration. | — |
+
+### 📱 Visual Elements
+-   **Error Text:** Shows validation or server errors.
+-   **Input Fields:** Email and password with validation.
+
+---
+
+## 4. 📝 Sign Up UI (`SignUpUI.cs`)
+
+**Script:** `SignUpUI.cs`
+
+Handles new account registration. Only active in Unity Services builds.
+
+### 🖱️ Interactions
+
+| UI Element | Action | Validation |
+| :--- | :--- | :--- |
+| **Email Field** | Enter email address. | Required |
+| **Password Field** | Create password. | Min 8 characters |
+| **Confirm Password** | Re-enter password. | Must match |
+| **Sign Up Button** | Creates the account. | Enabled when valid |
+| **Switch to Sign In** | Navigate to login. | — |
+
+### 📱 Visual Elements
+-   **Error Text:** Shows "Email already registered" or other errors.
+-   **Social Buttons:** Google, Apple, Steam (placeholders).
+
+---
+
+## 5. 🎭 Profile Setup UI (`SetPlayerProfileUI.cs`)
+
+**Script:** `SetPlayerProfileUI.cs`
+
+First-time profile configuration after sign-up. Only active in Unity Services builds.
+
+### 🖱️ Flow
+1.  **Select Avatar:** Click an icon in the grid.
+2.  **Enter Name:** Type a display name (3-20 characters).
+3.  **Save:** Submit to complete profile setup. If an avatar isn't explicitly set, a default icon (index 0) is assigned automatically by the PlayerProfileManager.
+
+### 📱 Visual Elements
+-   **Avatar Grid:** Clickable profile icons.
+-   **Preview Icon:** Shows selected avatar.
+-   **Name Input:** Display name field with validation.
+-   **Error Text:** Shows save errors.
+
+---
+
+## 6. 🧩 Authentication Service (`IAuthService.cs` & `AuthenticationManager.cs`)
+
+**Scripts:** `IAuthService.cs`, `AuthenticationManager.cs`
+
+This is the non-visual brain. It coordinates the entire auth lifecycle and exposes operations via the `IAuthService` interface.
+
+### Core Concepts
+-   **Service Locator:** `AuthenticationManager` implements `IAuthService` and registers itself with the `ServiceLocator`. UI scripts resolve calls via `ServiceLocator.Get<IAuthService>()`.
+-   **Static Events:** Fires global static events (`AuthenticationManager.OnAuthStarted`, etc.) that UI can subscribe to without direct references.
+-   **Provider Pattern:** Uses the `IAuthentication` internal interface for Unity/Steam specific implementations.
+
+### Authentication Flow
+1.  **Initialize:** Set up the auth provider.
+2.  **Auto Sign-In:** Attempt cached session login.
+3.  **Manual Sign-In:** (Unity only) Show login UI if needed.
+4.  **Profile Check:** Verify player profile exists (via `RuntimeSessionData` or `IProfileService`).
+5.  **Complete:** Fire `AuthenticationManager.OnAuthCompleted` event.
+
+### Events API
+*(All events are static `System.Action` or `System.Action<T>` accessible via `AuthenticationManager`)*
+| Event | Description |
+| :--- | :--- |
+| `OnAuthStarted` | Auth flow has begun. |
+| `OnAuthCompleted` | Auth succeeded, player is ready. |
+| `OnAuthError` | Auth failed with an error message. |
+| `OnShowSignInUI` | (Unity) Show the sign-in form. |
+| `OnShowProfileSetupUI` | (Unity) Show profile setup. |
+| `OnSignInCompleted` | Sign-in attempt finished (bool success). |
+| `OnSignUpCompleted` | Sign-up attempt finished (bool success). |
+| `OnSignOutCompleted` | Sign-out finished (bool success). |
+| `OnProfileSetupCompleted` | Profile check finished (bool exists). |
+
+### IAuthService API
+*(Resolve via `ServiceLocator.Get<IAuthService>()`)*
+| Method | Description |
+| :--- | :--- |
+| `SignInAsync(email, password, rememberMe)` | Sign in with credentials. |
+| `SignUpAsync(email, password, rememberMe)` | Create new account. |
+| `SignOutAsync()` | Log out current user. |
+| `RetryAuthAsync()` | Retry the full auth flow. |
+| `OnManualSignInSuccess()` | Trigger completion after manual sign in. |
+| `OnManualSignUpSuccess()` | Trigger completion after manual sign up. |
+| `OnProfileSetupSuccess()` | Trigger completion after profile setup. |
+
+---
+
+## 7. 🔌 Interface (`IAuthentication.cs`)
+
+**Script:** `IAuthentication.cs`
+
+Defines the contract that all auth providers must implement.
+
+### Required Methods
+| Method | Description |
+| :--- | :--- |
+| `InitializeAsync()` | Initialize the auth service. |
+| `AutoSignInAsync()` | Attempt cached session login. |
+| `SignInAsync(email, password, rememberMe)` | Manual sign-in. |
+| `SignUpAsync(email, password, rememberMe)` | Create account. |
+| `SignInWithCodeAsync(authCode)` | Sign in with auth code. |
+| `SignOutAsync()` | Log out user. |
+
+---
+
+## 8. 🛠️ How to Extend
+
+### Add "Remember Me" Toggle
+1.  **UI:** Add a Toggle to `SignInUI` canvas.
+2.  **Logic:** In `OnSignInClicked()`, pass toggle value to `SignInAsync()`.
+3.  **Data:** The `rememberMe` parameter is already supported.
+
+### Add Password Reset
+1.  **UI:** Add "Forgot Password" button to `SignInUI`.
+2.  **Logic:** Create new method in `IAuthentication` interface.
+3.  **Provider:** Implement in `UnityAuthentication.cs`.
+
+### Add Social Login (Google/Apple)
+1.  **Provider:** Implement the placeholder methods in `SignInUI.cs`.
+2.  **Service:** Configure OAuth in Unity Dashboard.
+3.  **Logic:** Call the appropriate Unity Authentication SDK methods.
+
+---
+
+## 9. 📐 Visual Flow
+
+```mermaid
+graph TD
+    Start[Game Start] --> Init[Initialize Provider]
+    
+    Init --> Auto[Auto Sign-In]
+    
+    Auto -->|Success| Profile{Has Profile?}
+    Auto -->|Fail - Steam| Error[Show Error]
+    Auto -->|Fail - Unity| SignIn[Show Sign In UI]
+    
+    SignIn --> Manual[Manual Sign-In/Up]
+    Manual -->|Success| Profile
+    Manual -->|Fail| SignIn
+    
+    Profile -->|Yes| Complete[Auth Complete]
+    Profile -->|No - Unity| Setup[Profile Setup UI]
+    Profile -->|No - Steam| Complete
+    
+    Setup --> Complete
+    
+    Error -->|Retry| Init
+    
+    Complete --> Menu[Main Menu]
+```
+
+---
+
+## 10. 🎮 Platform Differences
+
+| Feature | Unity Services | Steam |
+| :--- | :--- | :--- |
+| **Auto Sign-In** | ✅ Cached session | ✅ Steam client |
+| **Manual Sign-In** | ✅ Email/password | ❌ Not supported |
+| **Sign Up** | ✅ Full flow | ❌ Steam handles |
+| **Profile Setup** | ✅ Manual | ✅ Auto from Steam |
+| **Social Login** | 🔜 Planned | ❌ N/A |
+
+    </script>
+
+    <script type="text/markdown" id="doc-main-menu" data-title="Main Menu & Multiplayer">
+# 🎮 Main Menu & Multiplayer System
+
+> **💡 Overview:** This document covers the Main Menu and Multiplayer Menu UI, including creating and joining lobbies.
+
+---
+
+## 1. 🏗️ User Flow Overview
+
+1.  **Start:** The game launches and authenticates the user.
+2.  **Main Menu:** The user arrives at the Main Menu.
+3.  **Multiplayer:** Clicking "Multiplayer" opens the Multiplayer Menu.
+4.  **Selection:** The user chooses to **Create a Lobby** or **Join a Lobby**.
+5.  **Game:** Upon success, the user is transferred to the Game Lobby screen.
+
+---
+
+## 2. 🏠 Main Menu UI (`MainMenuUI.cs`)
+
+**Script:** `MainMenuUI.cs`
+
+This is the first screen the user sees after logging in. It serves as the central hub for navigation.
+
+### 🖱️ Interactions
+-   **Multiplayer Button:** Hides the main menu buttons and reveals the **Multiplayer Menu**.
+-   **Settings Button:** *(Placeholder)* Intended to open the Options menu.
+-   **Exit Button:** Quits the application.
+
+### 📱 Visual Elements
+-   **Profile Card:** Displays the local player's Name and Avatar (top/corner).
+-   **Main Group:** A container holding the primary navigation buttons.
+
+---
+
+## 3. 🌐 Multiplayer Menu UI (`MultiplayerMenuUI.cs`)
+
+**Script:** `MultiplayerMenuUI.cs`
+
+This menu handles the setup before entering a match. It is divided into two distinct workflows.
+
+### 🅰️ Create Lobby Interaction
+1.  **Click "Create Lobby":** Switches the view to the Creation Panel.
+2.  **Configure Settings:**
+    -   **Lobby Name:** Type a custom name for the room.
+    -   **Max Players:** Click to cycle through player limits (e.g., 2, 4, 8).
+    -   **Game Mode:** Click to cycle modes (FreeForAll, TDM, CTF).
+    -   **Visibility:**
+        -   *Public:* Anyone can find it.
+        -   *Private:* Invite only.
+        -   *Locked:* Public but requires a password.
+3.  **Confirm:** Click **"Create"** to start the session.
+
+### 🅱️ Join Lobby Interaction
+1.  **Click "Find Lobby":** Switches the view to the Browser Panel.
+2.  **Browse List:** A list of available public lobbies appears.
+    -   **Refresh:** Click to reload the list.
+    -   **Join:** Click a lobby item to enter.
+3.  **Join by Code:** Enter a unique code in the input field and click "Join" (useful for Private lobbies).
+4.  **Password Prompt:** If joining a *Locked* lobby, a popup appears asking for the password.
+
+---
+
+## 4. 📐 Visual Interaction Diagram
+
+```mermaid
+graph TD
+    Start[Start Game] --> Main[Main Menu]
+    Main -->|Click Multiplayer| Split{Multiplayer Menu}
+    
+    Split -->|Option A| Create[Create Panel]
+    Split -->|Option B| Join[Join Panel]
+    
+    Create -- Set Name, Mode, Privacy --> Submit[Click Create]
+    
+    Join -- Browse List --> Select[Select Lobby]
+    Join -- Enter Code --> Direct[Join by Code]
+    
+    Submit --> Room[Enter Lobby Room]
+    Select --> Room
+    Direct --> Room
+```
+
+
+    </script>
+
+    <script type="text/markdown" id="doc-profiles" data-title="Player Profiles">
+# 👤 Player Profile System
+
+> **💡 Overview:** This document covers the **Player Profile System**, including managing player data (name, avatar, stats), viewing profiles, and editing profile information.
+
+---
+
+## 1. 🏗️ Overview
+
+The Player Profile System consists of:
+-   **IProfileService:** Manager-level interface for profile operations. UI scripts resolve this via `ServiceLocator`.
+-   **PlayerProfileManager:** Concrete backend logic for getting/setting profile data.
+-   **PlayerProfileUI:** Popup to view any player's profile.
+-   **EditPlayerProfileUI:** Sub-panel to edit your own profile.
+-   **PlayerProfileCard:** Small display card (e.g., in Main Menu header).
+-   **SetPlayerProfileUI:** Initial profile setup after first sign-up.
+
+---
+
+## 2. 🧩 Player Profile Service (`IProfileService.cs` & `PlayerProfileManager.cs`)
+
+**Scripts:** `IProfileService.cs`, `PlayerProfileManager.cs`
+
+The backend service for all profile operations.
+
+### Core Concepts
+-   **Service Locator:** `PlayerProfileManager` implements `IProfileService` and registers itself with the `ServiceLocator`. UI scripts resolve calls via `ServiceLocator.Get<IProfileService>()`.
+-   **Platform Agnostic:** Uses `IPlayerProfile` interface (`UnityPlayerProfile` or `SteamPlayerProfile`).
+-   **Character Data:** Stores the list of available characters for selection.
+-   **Profile Icons:** Stores the list of available avatar icons.
+
+### Properties
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `LocalPlayerStats` | `PlayerStats` | The local player's cached profile data. |
+| `PlayerIcons` | `List<Sprite>` | Available avatar icons. |
+| `CharacterData` | `List<CharacterData>` | Available playable characters. |
+
+### Events API
+*(All events are static `System.Action` accessible via `PlayerProfileManager`)*
+| Event | Parameter | Description |
+| :--- | :--- | :--- |
+| `OnLocalPlayerUpdated` | `void` | Fired when the local player's profile is refreshed. |
+
+### IProfileService API
+*(Resolve via `ServiceLocator.Get<IProfileService>()`)*
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `GetPlayerStatsAsync(playerId)` | `Task<PlayerStats>` | Gets stats for any player. If null, returns local. |
+| `GetLocalPlayerStatsAsync(customStats)` | `Task<PlayerStats>` | Gets local player stats with custom keys. |
+| `GetRemotePlayerStatsAsync(playerId, customStats)` | `Task<PlayerStats>` | Gets another player's stats. |
+| `UpdatePlayerDataAsync(displayName, avatarId)` | `Task<(bool, bool)>` | Updates name and/or avatar. Returns success for each. |
+| `SetCustomStatAsync(key, value)` | `Task<bool>` | Sets a custom statistic (e.g., "gamesPlayed"). |
+| `GetIconById(iconId)` | `Sprite` | Gets a specific avatar icon by its ID. |
+
+---
+
+## 3. 🖥️ Player Profile UI (`PlayerProfileUI.cs`)
+
+**Script:** `PlayerProfileUI.cs`
+
+A popup panel that displays detailed profile information.
+
+### 🖱️ User Interactions
+
+| UI Element | Action | Visibility |
+| :--- | :--- | :--- |
+| **Edit Profile Button** | Opens the edit panel. | Local player only |
+| **Close Button** | Closes the profile popup. | Always |
+
+### 📱 Visual Elements
+
+-   **Player Icon:** Large avatar display.
+-   **Display Name:** The player's name.
+-   **Description:** Bio/about text (custom stat).
+-   **Games Played:** Count of games (custom stat).
+
+### Key Methods
+
+| Method | Description |
+| :--- | :--- |
+| `ShowPlayerProfileUI()` | Opens popup showing the local player's profile. |
+| `ShowFriendProfileUI(friendId)` | Opens popup showing a friend's profile. |
+| `HideProfilePanel()` | Closes the popup. |
+| `RefreshLocalProfile()` | Reloads the local player's data. |
+
+---
+
+## 4. ✏️ Edit Player Profile UI (`EditPlayerProfileUI.cs`)
+
+**Script:** `EditPlayerProfileUI.cs`
+
+A sub-panel for editing your own profile.
+
+### 🖱️ User Interactions
+
+| UI Element | Action |
+| :--- | :--- |
+| **Display Name Input** | Type a new name. |
+| **Avatar Selection** | Click one of the available icons. |
+| **Save Button** | Saves changes to the server. |
+| **Close Button** | Closes without saving. |
+
+### Behavior
+-   On open, fields are populated with current values.
+-   On save, `PlayerProfileManager.UpdatePlayerDataAsync()` is called.
+-   If successful, the profile UI refreshes to show updated data.
+
+---
+
+## 5. 🏷️ Player Profile Card (`PlayerProfileCard.cs`)
+
+**Script:** `PlayerProfileCard.cs`
+
+A small, always-visible card (e.g., in the Main Menu header).
+
+### 📱 Visual Elements
+
+-   **Small Avatar:** Thumbnail of your profile icon.
+-   **Player Name:** Your display name.
+
+### Behavior
+-   Subscribes to `PlayerProfileManager.OnLocalPlayerUpdated`.
+-   Auto-updates when profile changes.
+-   Clicking it may open the full `PlayerProfileUI`.
+
+---
+
+## 6. 📝 Initial Profile Setup (`SetPlayerProfileUI.cs`)
+
+**Script:** `SetPlayerProfileUI.cs`
+
+Shown **once** after a new user signs up (Unity Services).
+
+### 🖱️ User Interactions
+
+1.  **Enter Display Name:** Must meet minimum length.
+2.  **Select Avatar:** Choose from available icons.
+3.  **Confirm:** Saves the profile and proceeds to Main Menu.
+
+### Behavior
+-   Triggered by `AuthenticationManager.OnShowProfileSetup` event.
+-   After confirmation, fires `AuthenticationManager.OnProfileSetupCompleted`.
+
+---
+
+## 7. 📦 Data Structures
+
+### `PlayerStats`
+```csharp
+public class PlayerStats
+{
+    public string PlayerId;
+    public string DisplayName;
+    public Sprite PlayerAvatar;
+    public Dictionary<string, string> CustomStats; // e.g., "gamesPlayed", "description"
+}
+```
+
+### `CharacterData` (ScriptableObject)
+```csharp
+public class CharacterData : ScriptableObject
+{
+    public string CharacterId;
+    public string CharacterName;
+    public Sprite CharacterIcon;
+    public GameObject CharacterPrefab;
+    public GameObject CharacterLobbyPrefab;
+    public float Stealth;
+    public float Mobility;
+}
+```
+
+---
+
+## 8. 🛠️ How to Extend
+
+### Adding a New Custom Stat (e.g., "Wins")
+1.  **Set the stat** when a game ends:
+    ```csharp
+    await PlayerProfileManager.Instance.SetCustomStatAsync("wins", "10");
+    ```
+2.  **Retrieve it** when loading profiles by adding "wins" to the `customStatRequest` list:
+    ```csharp
+    var stats = await PlayerProfileManager.Instance.GetPlayerStatsAsync(playerId, new List<string> { "wins" });
+    int wins = int.Parse(stats.CustomStats["wins"]);
+    ```
+3.  **Display it** in `PlayerProfileUI` by adding a new `TMP_Text` field.
+
+### Adding a "Bio" Field to Edit Profile
+1.  **UI:** Add a `TMP_InputField` for the bio.
+2.  **Logic:** On save, call:
+    ```csharp
+    await PlayerProfileManager.Instance.SetCustomStatAsync("description", bioInput.text);
+    ```
+
+### Adding New Avatar Icons
+1.  **Inspector:** In `PlayerProfileManager` prefab, add sprites to the `profileIcons` list.
+2.  The icons will automatically appear in `EditPlayerProfileUI` and `SetPlayerProfileUI`.
+
+---
+
+## 9. 📐 Visual Flow
+
+```mermaid
+graph TD
+    Auth[Authentication Complete] --> Check{Has Profile?}
+    
+    Check -- No --> Setup[SetPlayerProfileUI]
+    Setup --> SetName[Enter Name + Select Avatar]
+    SetName --> Confirm[Confirm]
+    Confirm --> Main[Main Menu]
+    
+    Check -- Yes --> Main
+    
+    Main --> Card[ProfileCard Shows]
+    Card -->|Click| Profile[PlayerProfileUI Opens]
+    
+    Profile --> Edit[Edit Profile Button]
+    Edit --> EditPanel[EditPlayerProfileUI]
+    EditPanel --> Save[Save Changes]
+    Save --> Refresh[Profile Refreshes]
+    
+    Profile --> ViewFriend[Show Friend Profile]
+    ViewFriend --> RemoteData[Load Remote Stats]
+```
+
+    </script>
+
+    <script type="text/markdown" id="doc-lobby" data-title="Lobby System">
+# 🏛️ Lobby System
+
+> **💡 Overview:** The **Lobby System** is where players gather before a match starts. It handles player listing, game settings configuration (Host only), character selection, and game initiation.
+
+---
+
+## 1. 🏗️ Overview
+
+The system relies on a **Dual Lobby Architecture**, comprising two independent modules sharing a common base:
+
+- **General Lobby (`LobbyManager`)**: Classic peer-to-peer/relay lobby where players gather, select characters, and the host starts the game.
+- **Server Lobby (`ServerLobbyManager`)**: Dedicated server-focused lobby used for browsing and joining active dedicated servers.
+
+Both modules inherit from **`LobbyManagerBase`**, which handles shared lifecycle events, but they operate independently and have their own distinct UI.
+
+Key components include:
+-   **LobbyUI / ServerLobbyUI:** The visual interfaces you see.
+-   **LobbyManager / ServerLobbyManager:** The logic handling network/service calls.
+-   **LobbyPlayerItem:** Represents a single player in the list.
+-   **CharacterSelection:** Handles the visual character picking.
+
+---
+
+## 2. 🖥️ Lobby UI (`LobbyUI.cs`)
+
+**Script:** `LobbyUI.cs`
+
+This is the main screen. It appears automatically when you create or join a room.
+
+### 🖱️ User Interactions
+
+| UI Element | Action | Who Can Use |
+| :--- | :--- | :--- |
+| **Leave Button** | Exits the lobby and returns to Main Menu. | Everyone |
+| **Start Game Button** | Begins the match (loads game scene). | **Host Only** |
+| **Ready Button** | Marks the player as "Ready". | **Non-Hosts** |
+| **Privacy Button** | Toggles between Public/Private. | **Host Only** |
+| **Game Mode Button** | Cycles through game modes. | **Host Only** |
+| **Copy Code Button** | Copies the Join Code to clipboard. | Everyone |
+
+### 📱 Visual Elements
+
+-   **Lobby Name:** Displays the room name.
+-   **Join Code:** Share this code join Private lobbies.
+-   **Player Count:** Shows current vs max players (e.g., 2/8).
+-   **Player List:** Scrollable list of connected users.
+
+---
+
+## 3. 👤 Player Item (`LobbyPlayerItem.cs`)
+
+**Script:** `LobbyPlayerItem.cs`
+
+Each entry in the player list is one of these.
+
+### 🖱️ Interactions
+-   **Kick Button:** (Host Only) Removes a specific player from the lobby.
+
+### 📱 Visual Elements
+-   **Player Name:** Drawn from the user's profile.
+-   **Character Icon:** Shows which character they picked.
+-   **Ready Status:** Green = Ready, Yellow = Waiting.
+-   **Host Icon:** A crown appears next to the lobby owner.
+
+### 🎙️ Voice Controls (Remote Players Only)
+If voice chat is active, you see these controls for *other* players:
+-   **Volume Slider:** Adjust volume for this specific person.
+-   **Mute Button:** Silence this person locally.
+-   **Speaking Indicator:** Glows when they talk.
+
+---
+
+## 4. 🎭 Character Selection (`LobbyCharacterSelection.cs`)
+
+**Script:** `LobbyCharacterSelection.cs`
+
+### 🖱️ Flow
+1.  **Select:** Click a character button in the grid.
+2.  **Preview:** The 3D model appears in the preview spot.
+3.  **Sync:** Note that your selection updates for everyone else in the lobby too.
+
+### 📱 Visuals
+-   **Stats:** Sliders update to show Stealth/Mobility for the selected hero.
+-   **Name:** Updates to the character's name.
+
+---
+
+## 5. 🧩 Lobby Manager (`LobbyManager.cs`)
+
+**Script:** `LobbyManager.cs`
+
+This is the non-visual brain. It coordinates everything with Unity Services or Steam.
+
+### Core Concepts
+-   **Singleton:** You can access it anywhere via `LobbyManager.Instance`.
+-   **Events:** It fires specific events that the UI listens to.
+
+### Events API
+| Event | Description |
+| :--- | :--- |
+| `OnLobbyCreated` | You created a room. |
+| `OnLobbyJoined` | You joined a room. |
+| `OnLobbyLeft` | You left/disconnected. |
+| `OnLobbyUpdated` | Room settings (Mode, Privacy) changed. |
+| `OnLobbyPlayerDataUpdated` | A player changed ready state or character. |
+| `OnGameStarted` | Host started the match. |
+
+### Data Structures
+-   **`LobbyData`**: Holds Room Name, Join Code, Host ID, Max Players, etc.
+-   **`PlayerData`**: Holds Name, Character ID, Ready State, IsHost.
+
+---
+
+## 6. 🛠️ How to Extend
+
+### Add a "Map Selection" Setting
+1.  **UI:** Add a button to `LobbyUI` canvas.
+2.  **Logic:** In `LobbyUI.cs`, add a listener to that button. Use `LobbyManager.Instance.UpdateLobbyData` to send the new Map ID.
+3.  **Data:** Update the `LobbyDataKeys` enum to include `MapId`.
+
+### Add "Player Level" Display
+1.  **UI:** Add a Text field to `LobbyPlayerItem` prefab.
+2.  **Logic:** In `LobbyPlayerItem.UpdatePlayer`, read the level from `playerData.Data`.
+3.  **Data:** Ensure `PlayerProfileManager` sends the level during join.
+
+---
+
+## 7. 📐 Visual Flow
+
+```mermaid
+graph TD
+    Entry[Multiplayer Menu] -->|Success| Lobby[Lobby UI]
+    
+    subgraph Lobby Screen
+        List[Player List]
+        Char[Character Select]
+        Settings[Host Settings]
+    end
+    
+    Lobby --> List
+    Lobby --> Char
+    
+    Settings -->|Start Game| Game[Game Scene]
+    Settings -->|Update Mode| Net[Sync to Network]
+    
+    Char -->|Select| Net
+    
+    Lobby -->|Leave| Main[Return to Main Menu]
+```
+
+    </script>
+
+    <script type="text/markdown" id="doc-friends" data-title="Friends System">
+# 👥 Friend System
+
+> **💡 Overview:** The **Friend System** enables players to manage social relationships: adding friends, accepting/declining requests, viewing online statuses, and inviting friends to lobbies.
+
+---
+
+## 1. 🏗️ Overview
+
+The Friend System consists of:
+-   **IFriends:** Manager-level interface for friend operations. UI scripts resolve this via `ServiceLocator`.
+-   **FriendsManager:** Concrete backend logic and service calls.
+-   **FriendsUI:** The main side-panel displaying the friends list.
+-   **FriendListItem:** A single friend entry in the list.
+-   **FriendContextMenu:** Right-click popup with actions (Invite, Join, Unfriend).
+-   **AddFriends:** Panel for sending/receiving friend requests.
+
+---
+
+## 2. 🖥️ Friends Panel (`FriendsUI.cs`)
+
+**Script:** `FriendsUI.cs`
+
+This is the main friends list panel. It appears as a slide-out UI element.
+
+### 🖱️ User Interactions
+
+| UI Element | Action |
+| :--- | :--- |
+| **Search Bar** | Filters friends list by name. |
+| **Clear Button** | Clears the search and shows all friends. |
+| **Add Friend Button** | Opens the "Add Friend" popup (Unity Services only). |
+
+### 📱 Visual Elements
+
+-   **Friends Count:** Shows total number of friends.
+-   **Invites Count:** Shows pending friend requests (incoming).
+-   **Friends List:** Scrollable list of `FriendListItem` entries.
+-   **Lobby Invites:** Section showing received lobby invites.
+
+---
+
+## 3. 👤 Friend List Item (`FriendListItem.cs`)
+
+**Script:** `FriendListItem.cs`
+
+Each friend in the list is represented by this UI element.
+
+### 🖱️ User Interactions
+
+| Action | Result |
+| :--- | :--- |
+| **Click Profile Image** | Opens the friend's profile popup. |
+| **Click "More" Button** | Opens the Context Menu. |
+| **Right-Click Anywhere** | Opens the Context Menu. |
+
+### 📱 Visual Elements
+
+-   **Friend Name:** Display name.
+-   **Profile Image:** Avatar.
+-   **Presence Icon:** Color-coded status indicator.
+-   **Presence Text:** Shows `Online`, `Offline`, `InLobby`, `InGame`, or `Away`.
+
+### Presence Colors
+| Status | Color |
+| :--- | :--- |
+| Online | 🟢 Green |
+| Offline | ⚫ Grey |
+| Away | 🔴 Red |
+| InLobby | 🟣 Purple |
+| InGame | 🔵 Cyan |
+
+---
+
+## 4. 📋 Context Menu (`FriendContextMenu.cs`)
+
+**Script:** `FriendContextMenu.cs`
+
+A popup that appears when right-clicking a friend or clicking "More".
+
+### 🖱️ User Interactions
+
+| Button | Action | Condition |
+| :--- | :--- | :--- |
+| **Show Profile** | Opens friend's detailed profile popup. | Always available. |
+| **Invite to Game** | Sends a lobby invite to the friend. | Only if you are in a lobby AND friend is not Offline. |
+| **Ask to Join** | Sends a join request to the friend. | Only if friend is `InLobby`. |
+| **Remove Friend** | Unfriends the player. | Always available. |
+
+**Note:** The menu closes when clicking outside or pressing Escape.
+
+---
+
+## 5. ➕ Add Friends Panel (`AddFriends.cs`)
+
+**Script:** `AddFriends.cs`
+
+A popup for managing friend requests. Only available for **Unity Services** (Steam uses its own overlay).
+
+### 🖱️ User Interactions
+
+1.  **Send Request Tab:**
+    -   Type a player's name.
+    -   Click "Add Friend" to send a request.
+    -   View your outgoing requests below.
+2.  **Receive Request Tab:**
+    -   View incoming friend requests.
+    -   Each request has "Accept" and "Decline" buttons.
+
+### 📱 Visual Elements
+
+-   **Input Field:** Enter the player name to send a request.
+-   **Status Text:** Shows success/error messages.
+-   **Request List:** List of `FriendRequestItem` entries.
+
+---
+
+## 6. 🧩 Friends Service (`IFriends.cs` & `FriendsManager.cs`)
+
+**Scripts:** `IFriends.cs`, `FriendsManager.cs`
+
+The backend service that handles all friend-related network calls.
+
+### Core Concepts
+-   **Service Locator:** `FriendsManager` implements `IFriends` and registers itself with the `ServiceLocator`. UI scripts access it via `ServiceLocator.Get<IFriends>()`.
+-   **Platform Agnostic:** Uses `IFriends` internal interface for specific `UnityFriends` or `SteamFriends` implementations.
+-   **Events:** UI subscribes to global static events on `FriendsManager` to update in real-time.
+
+### Events API
+
+| Event | Parameter | Description |
+| :--- | :--- | :--- |
+| `OnFriendsListUpdated` | `List<Friend>` | Full friends list refreshed. |
+| `OnFriendDataUpdated` | `Friend` | A specific friend's data changed. |
+| `OnFriendPresenceUpdated` | `(string, FriendPresence)` | A friend's online status changed. |
+| `OnFriendRequestReceived` | `FriendRequest` | Someone sent you a friend request. |
+| `OnFriendRequestsUpdated` | `void` | Request list changed (accept/decline). |
+| `OnLobbyInviteReceived` | `LobbyInvite` | Someone invited you to their lobby. |
+| `OnJoinRequestAccepted` | `LobbyInvite` | Your join request was accepted. |
+| `OnFriendAdded` | `Friend` | A new friend was added. |
+| `OnFriendsAuthenticated` | `void` | Friends system initialized. |
+
+### IFriends API
+*(Resolve via `ServiceLocator.Get<IFriends>()`)*
+
+| Method | Returns | Description |
+| :--- | :--- | :--- |
+| `GetFriendsList()` | `Task<List<Friend>>` | Fetches the full friends list. |
+| `GetFriendRequests()` | `Task<List<FriendRequest>>` | Fetches pending requests. |
+| `SendFriendRequest(playerId)` | `Task<bool>` | Sends a request to another player. |
+| `AcceptFriendRequest(playerId)` | `Task<bool>` | Accepts an incoming request. |
+| `DeclineFriendRequest(playerId)` | `Task<bool>` | Declines an incoming request. |
+| `CancelOutgoingRequest(playerId)` | `Task<bool>` | Cancels your sent request. |
+| `Unfriend(playerId)` | `Task<bool>` | Removes a friend. |
+| `InviteToGame(playerId)` | `Task<bool>` | Sends a lobby invite. |
+| `AskToJoin(playerId)` | `Task<bool>` | Requests to join their lobby. |
+| `SetPresence(presence)` | `Task` | Updates your online status. |
+
+---
+
+## 7. 📦 Data Structures
+
+### `Friend`
+```csharp
+public class Friend
+{
+    public string DisplayName;
+    public string PlayerId;
+    public FriendPresence Presence; // Online, Offline, InLobby, etc.
+    public Sprite Avatar;
+}
+```
+
+### `FriendRequest`
+```csharp
+public class FriendRequest
+{
+    public string DisplayName;
+    public string PlayerId;
+    public Sprite Avatar;
+    public FriendRequestType RequestType; // Incoming or Outgoing
+}
+```
+
+### `LobbyInvite`
+```csharp
+public class LobbyInvite
+{
+    public string FromPlayerId;
+    public string FromPlayerName;
+    public string LobbyId;
+    public Sprite FromAvatar;
+    public InviteType InviteType; // Invite, RequestToJoin, AcceptedRequest
+}
+```
+
+### `FriendPresence` (Enum)
+```csharp
+public enum FriendPresence
+{
+    Away,
+    Online,
+    Offline,
+    InGame,
+    InLobby
+}
+```
+
+---
+
+## 8. 🛠️ How to Extend
+
+### Adding a "Block Player" Feature
+1.  **Data:** Add a `List<string> blockedPlayers` to `FriendsManager`.
+2.  **Manager:** Add `BlockPlayer(string playerId)` and `UnblockPlayer(string playerId)` methods.
+3.  **UI:** Add a "Block" button to `FriendContextMenu`.
+4.  **Filter:** In `FriendsUI.OnFriendsListUpdated`, filter out blocked players.
+
+### Adding Custom Presence Statuses
+1.  **Enum:** Add new values to `FriendPresence` (e.g., `DoNotDisturb`).
+2.  **UI:** Update `FriendListItem.UpdatePresence` to handle the new status color.
+3.  **Manager:** Call `FriendsManager.Instance.SetPresence(FriendPresence.DoNotDisturb)` when appropriate.
+
+---
+
+## 9. 📐 Visual Flow
+
+```mermaid
+graph TD
+    Auth[Authenticated] --> Panel[Friends Panel Shows]
+    
+    Panel --> Search[Search Friends]
+    Panel --> List[Friends List]
+    Panel --> Add[Add Friend Button]
+    
+    List --> Click[Click Friend]
+    Click --> Context[Context Menu]
+    
+    Context --> Invite[Invite to Game]
+    Context --> Join[Ask to Join]
+    Context --> Remove[Remove Friend]
+    
+    Add --> Popup[Add Friends Popup]
+    Popup --> Send[Send Request]
+    Popup --> Receive[Accept/Decline Requests]
+```
+
+    </script>
+
+    <script type="text/markdown" id="doc-session" data-title="Session & Scene Management">
+# 🎮 Session & Scene Management
+
+> **💡 Overview:** This document covers the **game start flow**, including the **SessionManager** (handling networked sessions), **LoadingScreen** (visual transitions), and **SpawnManager** (player character spawning).
+
+---
+
+## 1. 🏗️ Overview
+
+The system relies on the **`RuntimeSessionData`** ScriptableObject to decouple data between scenes. The `SessionManager` coordinates the flow using this data.
+
+When the Host clicks "Start Game", the following flow occurs:
+
+1.  **LobbyManager** sets the `GameId` in lobby data.
+2.  **SessionManager** detects the update and starts connecting.
+3.  **LoadingScreen** shows progress to the user.
+4.  **Host starts Relay/Server**, clients connect.
+5.  **Scene loads** via NetworkManager.
+6.  **SpawnManager** spawns player characters.
+7.  **LoadingScreen** hides when all players are loaded.
+
+---
+
+## 2. 📋 Session Manager (`SessionManager.cs`)
+
+**Script:** `SessionManager.cs`
+
+The SessionManager is a `NetworkBehaviour` that orchestrates the game start flow.
+
+### How It Works
+
+1.  **Listens for `LobbyManager.OnLobbyUpdated`**.
+2.  When `LobbyDataKeys.GameId` is set (by the Host), it triggers the connection.
+3.  **Host:** Creates the Relay allocation (Unity) or starts Steam server, then calls `NetworkManager.StartHost()`.
+4.  **Clients:** Join the Relay/Steam server, then call `NetworkManager.StartClient()`.
+5.  **Waits for all players** to connect (with timeout).
+6.  **Loads the game scene** via `NetworkManager.SceneManager.LoadScene()`.
+7.  When scene load completes, fires `OnAllPlayersLoaded` event.
+
+### Inspector Settings
+
+| Field | Description |
+| :--- | :--- |
+| `loadAsync` | Load scenes asynchronously (default: false). |
+| `waitTime` | Max seconds to wait for players (default: 45). |
+
+### Static Events API
+
+| Event | Parameter | Description |
+| :--- | :--- | :--- |
+| `OnAllPlayersLoaded` | `void` | Fired when all players have loaded the scene. |
+
+### Data Dependency
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `RuntimeSessionData` | ScriptableObject | Decoupled asset capturing current Player, GameId, and Character selected before game launch. |
+
+### Key Methods
+
+| Method | Description |
+| :--- | :--- |
+| `LoadNewScene(sceneName)` | Loads a new scene via NetworkManager (Server only). |
+
+---
+
+## 3. 💾 Runtime Session Data (`RuntimeSessionData.cs`)
+
+**Script:** `RuntimeSessionData.cs`
+
+A centralized, session-persistent `ScriptableObject` that stores player identity and lobby state. It decouples data transfer between scenes (like Main Menu to Game) so managers don't need direct Singleton references to each other.
+
+### Core Concepts
+
+-   **Runtime Creation:** It is non-persistent (not saved to disk) and is instantiated automatically at runtime when accessed via `RuntimeSessionData.Instance`.
+-   **Data Decoupling:** Instead of `SessionManager` asking `PlayerProfileManager` for the player's name, the profile manager writes it to `RuntimeSessionData`, and the session manager reads it from there.
+
+### Key Properties
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| `PlayerId`, `DisplayName`, `PlayerAvatar` | Various | The local player's identity data. |
+| `CurrentLobbyId`, `JoinCode`, `HostId`, `IsHost` | Various | Details of the active lobby connection. |
+| `SelectedCharacterId` | `string` | The character the player picked to spawn as. |
+| `LobbyType` | `LobbyType` | Distinguishes between General or Dedicated Server lobbies. |
+
+### Events API
+
+| Event | Description |
+| :--- | :--- |
+| `OnPlayerIdentityChanged` | Fired when the local player's info (name, avatar) updates. |
+| `OnSessionStateChanged` | Fired when connection state (in lobby, in game, host status) changes. |
+
+---
+
+## 4. ⏳ Loading Screen (`LoadingScreen.cs`)
+
+**Script:** `LoadingScreen.cs`
+
+A simple overlay that shows during transitions.
+
+### 🖱️ No User Interaction
+The loading screen is purely visual. Users wait for it to complete.
+
+### 📱 Visual Elements
+
+-   **Status Text:** Shows current status (e.g., "Connecting...", "Waiting for players...").
+-   **Progress Bar:** Shows connection/loading progress (0-100%).
+
+### Key Methods
+
+| Method | Parameter | Description |
+| :--- | :--- | :--- |
+| `ShowLoading(status)` | `string` | Shows the loading screen with initial status. |
+| `HideLoading()` | `void` | Fades out and hides the loading screen. |
+| `UpdateStatus(status)` | `string` | Updates the status text. |
+| `SetProgress(progress)` | `float 0-1` | Sets the progress bar value. |
+
+### How It's Used
+
+1.  **LobbyUI** calls `LoadingScreen.Instance.ShowLoading("Starting game...")` when Start is clicked.
+2.  **SessionManager** updates status as connection progresses:
+    -   "Connecting to server..."
+    -   "Starting host..." / "Joining game..."
+    -   "Waiting for players... 2/4"
+    -   "Loading game..."
+3.  **SessionManager** calls `HideLoading()` when the scene is fully loaded for everyone.
+
+---
+
+## 5. 🧍 Spawn Manager (`SpawnManager.cs`)
+
+**Script:** `SpawnManager.cs`
+
+Handles spawning networked player characters when the game scene loads.
+
+### How It Works
+
+1.  **Placed in the Game Scene** (not in menus).
+2.  Has an array of `Transform[] spawnPoints`.
+3.  Subscribes to `SessionManager.OnAllPlayersLoaded`.
+4.  When triggered, each client sends an RPC to the server with their `CharacterId`.
+5.  **Server** instantiates the character prefab at a spawn point and calls `SpawnAsPlayerObject(clientId)`.
+6.  When a client disconnects, their character is despawned.
+
+### Inspector Settings
+
+| Field | Description |
+| :--- | :--- |
+| `spawnPoints` | Array of Transform positions where players spawn. |
+
+### Key Methods
+
+| Method | Description |
+| :--- | :--- |
+| `SpawnCharacterForClientRpc(clientId, characterId)` | Server RPC to spawn a character for a client. |
+
+### Spawn Point Cycling
+Spawn points are used in order. When the last one is used, it cycles back to the first.
+
+---
+
+## 6. 📦 Data Structures
+
+### `CharacterData` (ScriptableObject)
+```csharp
+public class CharacterData : ScriptableObject
+{
+    public string CharacterId;
+    public string CharacterName;
+    public Sprite CharacterIcon;
+    public GameObject CharacterPrefab;      // Networked prefab
+    public GameObject CharacterLobbyPrefab; // Preview in lobby
+    public float Stealth;
+    public float Mobility;
+}
+```
+
+---
+
+## 7. 🛠️ How to Extend
+
+### Adding a Map Selection System
+1.  **Lobby:** Add a `MapId` to `LobbyDataKeys` and let the host select a map.
+2.  **SessionManager:** In `WaitForPlayersToLoad()`, read the map from lobby data:
+    ```csharp
+    string mapName = lobbyData.Data[LobbyDataKeys.MapId];
+    LoadNewScene(mapName);
+    ```
+3.  **UI:** Add map selection buttons to `LobbyUI`.
+
+### Adding a Custom Loading Tip
+1.  **LoadingScreen:** Add a `TMP_Text tipsText` field.
+2.  **Data:** Create a `List<string> loadingTips`.
+3.  **Logic:** In `ShowLoading()`, set a random tip:
+    ```csharp
+    tipsText.text = loadingTips[Random.Range(0, loadingTips.Count)];
+    ```
+
+### Adding Respawn Logic
+1.  **SpawnManager:** Add a public method `RespawnPlayer(ulong clientId)`.
+2.  **Logic:** Destroy the old character, then call `SpawnCharacterForClientRpc` again.
+3.  **Trigger:** Call this from your health/damage system when a player dies.
+
+---
+
+## 8. 📐 Visual Flow
+
+```mermaid
+graph TD
+    Start[Host Clicks Start Game] --> LobbyUpdate[LobbyManager Sets GameId]
+    LobbyUpdate --> Session[SessionManager Detects Update]
+    
+    Session --> LoadShow[LoadingScreen Shows]
+    
+    Session --> HostCheck{Is Host?}
+    HostCheck -- Yes --> Relay[Create Relay/Start Server]
+    HostCheck -- No --> Join[Join Relay/Server]
+    
+    Relay --> StartHost[NetworkManager.StartHost]
+    Join --> StartClient[NetworkManager.StartClient]
+    
+    StartHost --> Wait[Wait for Players]
+    Wait --> LoadScene[Load Game Scene]
+    
+    LoadScene --> SceneComplete[Scene Load Complete]
+    SceneComplete --> Spawn[SpawnManager.OnAllPlayersLoaded]
+    
+    Spawn --> SpawnChars[Spawn Player Characters]
+    SpawnChars --> HideLoad[LoadingScreen Hides]
+    
+    HideLoad --> Gameplay[Gameplay Begins]
+```
+
+    </script>
+
+    <script type="text/markdown" id="doc-voice" data-title="Voice & Chat System">
+# 🎙️ Voice Chat & General Chat
+
+> **💡 Overview:** This document covers the **Voice Chat** system (mic control, speaker, positional audio) and the **Text Chat** system (sending and receiving messages in a lobby).
+
+---
+
+## 1. 🏗️ Overview
+
+The communication system is split into two parts:
+
+### Voice Chat
+-   **VoiceManager:** Backend logic for audio.
+-   **VoiceControlUI:** Buttons for mic, speaker, connect/disconnect.
+-   **VoiceMemberItem:** Per-player volume and mute controls.
+
+### Text Chat
+-   **GeneralChatUI:** The chat window with input field.
+-   **ChatMessageItem:** A single message bubble.
+
+---
+
+## 2. 🎙️ Voice Control UI (`VoiceControlUI.cs`)
+
+**Script:** `VoiceControlUI.cs`
+
+This panel provides quick access to voice settings.
+
+### 🖱️ User Interactions
+
+| UI Element | Action |
+| :--- | :--- |
+| **Mic Button** | Toggles microphone mute/unmute. |
+| **Speaker Button** | Toggles speaker (incoming audio) mute/unmute. |
+| **Connect/Disconnect Button** | Joins or leaves the voice channel. |
+| **Expand Button** | Shows the expanded panel with member controls. |
+| **Mic Volume Slider** | Adjusts your microphone input volume. |
+
+### 📱 Visual Elements
+
+-   **Mic Icon:** Cyan = Active, Yellow = Muted.
+-   **Speaker Icon:** Cyan = Active, Yellow = Muted.
+-   **Connect Icon:** Cyan = Connected, Red = Disconnected.
+-   **Members List:** Shows all connected voice participants.
+
+---
+
+## 3. 👤 Voice Member Item (`VoiceMemberItem.cs`)
+
+**Script:** `VoiceMemberItem.cs`
+
+Each participant in the voice channel is displayed with individual controls.
+
+### 🖱️ User Interactions
+
+| Control | Action |
+| :--- | :--- |
+| **Volume Slider** | Adjusts the volume for this specific player. |
+| **Mute Button** | Mutes/Unmutes this player locally. |
+
+### 📱 Visual Elements
+
+-   **Player Name:** Display name.
+-   **Avatar:** Profile picture.
+-   **Speaking Indicator:** Lights up when they are talking.
+
+---
+
+## 4. 💬 General Chat UI (`GeneralChatUI.cs`)
+
+**Script:** `GeneralChatUI.cs`
+
+The text chat window for in-lobby communication.
+
+### 🖱️ User Interactions
+
+| UI Element | Action |
+| :--- | :--- |
+| **Input Field** | Type your message here. |
+| **Send Button** | Sends the typed message. |
+| **Show/Hide Button** | Manually opens full chat with scrollable history. |
+
+### Behavior
+
+-   **Auto-Show:** Chat window fades in for 2 seconds when a new message arrives.
+-   **Auto-Hide:** Fades out after the delay if not manually opened.
+-   **Manual Open:** Clicking "Show" keeps the chat open with scrollbar until closed.
+-   **Send via Enter:** Pressing Enter in the input field also sends the message.
+
+### 📱 Visual Elements
+
+-   **Message Holder:** Scrollable list of chat messages.
+-   **Scrollbar:** Only visible when chat is manually opened.
+
+---
+
+## 5. 📝 Chat Message Item (`ChatMessageItem.cs`)
+
+**Script:** `ChatMessageItem.cs`
+
+A single chat message in the list.
+
+### 📱 Visual Elements
+
+-   **Sender Name:** Colored based on who sent the message.
+-   **Message Text:** The actual content.
+-   **Background:** Different color for local vs. remote vs. system messages.
+
+### Color Scheme
+| Message Type | Name Color | Background |
+| :--- | :--- | :--- |
+| Local Player | Cyan | Blue-ish |
+| Other Player | Gold | Gray |
+| System | Orange | Yellow-ish |
+
+---
+
+## 6. 🧩 Voice Manager (`VoiceManager.cs`)
+
+**Script:** `VoiceManager.cs`
+
+The backend singleton for all voice and text chat operations.
+
+### Core Concepts
+-   **Singleton:** Accessed via `VoiceManager.Instance`.
+-   **Platform Agnostic:** Uses `IVoiceChat` interface (`VivoxServices` or `SteamVoiceServices`).
+-   **Auto-Join:** Automatically connects to voice when joining a lobby.
+-   **Setting Persistence:** Mic/speaker mute states and volume are saved to `PlayerPrefs`.
+
+### Events API
+
+| Event | Parameter | Description |
+| :--- | :--- | :--- |
+| `ChannelJoined` | `string channelId` | Voice channel connected. |
+| `PositionalChannelJoined` | `string channelId` | Positional voice connected. |
+| `ChannelLeft` | `void` | Disconnected from voice. |
+| `MembersUpdated` | `List<VoiceMemberSettings>` | Full members list updated. |
+| `MemberDataUpdated` | `VoiceMemberSettings` | A specific member's data changed. |
+| `MemberSpeaking` | `(string memberId, bool isSpeaking)` | Someone started/stopped talking. |
+| `MicStatusUpdated` | `bool isMuted` | Your mic mute state changed. |
+| `SpeakerStatusUpdated` | `bool isMuted` | Your speaker mute state changed. |
+| `MicVolumeUpdated` | `int volume` | Your mic volume changed. |
+| `OnMessageReceived` | `(string senderId, string message)` | A text message arrived. |
+
+### Key Methods
+
+| Method | Description |
+| :--- | :--- |
+| `JoinVoiceChat(lobbyId)` | Joins the voice channel for a lobby. |
+| `JoinPositionalChannel(lobbyId)` | Joins positional (3D) voice for that lobby. |
+| `LeaveVoiceChat()` | Disconnects from the current voice channel. |
+| `MuteMic()` / `UnmuteMic()` | Mutes/Unmutes your microphone. |
+| `MuteSpeaker()` / `UnmuteSpeaker()` | Mutes/Unmutes incoming audio. |
+| `SetMicVolume(volume)` | Sets your mic input volume (0-100). |
+| `SetMemberVolume(volume, playerId)` | Sets volume for a specific player. |
+| `MuteMember(playerId)` / `UnmuteMember(playerId)` | Mutes/Unmutes a specific remote player. |
+| `SendTextMessage(message)` | Sends a text message to the channel. |
+| `SetVoiceQuality(quality)` | Sets audio quality (Low, Medium, High). |
+
+---
+
+## 7. 📦 Data Structures
+
+### `VoiceMemberSettings`
+```csharp
+public class VoiceMemberSettings
+{
+    public string MemberId;
+    public int Volume;       // 0-100
+    public bool IsMuted;
+    public Sprite Sprite;    // Avatar
+    public string DisplayName;
+}
+```
+
+### `VoiceQuality` (Enum)
+```csharp
+public enum VoiceQuality
+{
+    Low,    // 8kHz - minimal bandwidth
+    Medium, // 16kHz - balanced (default)
+    High    // 48kHz - highest quality
+}
+```
+
+---
+
+## 8. 🛠️ How to Extend
+
+### Adding Push-to-Talk
+1.  **Manager:** Add a `bool isPushToTalk` setting to `VoiceManager`.
+2.  **Logic:** In `Update()`, check for a key press (e.g., `V`).
+    -   On key down: `UnmuteMic()`.
+    -   On key up: `MuteMic()`.
+3.  **UI:** Add a toggle in settings to enable/disable push-to-talk mode.
+
+### Adding Private Messages
+1.  **IVoiceChat:** Add `SendPrivateMessage(playerId, message)` to the interface.
+2.  **Manager:** Expose this as `VoiceManager.Instance.SendPrivateMessage(...)`.
+3.  **UI:** Add a "Whisper" button on `FriendContextMenu` that opens a DM input.
+
+### Adding Positional Audio in Gameplay
+1.  **Join Positional:** When the game scene loads, call:
+    ```csharp
+    await VoiceManager.Instance.JoinPositionalChannel(lobbyId);
+    ```
+2.  **Update Position:** Each frame for networked players, call:
+    ```csharp
+    voiceChatService.Set3DPosition(playerGameObject);
+    ```
+
+---
+
+## 9. 📐 Visual Flow
+
+```mermaid
+graph TD
+    Lobby[Join Lobby] -->|Auto| VoiceJoin[Join Voice Channel]
+    
+    VoiceJoin --> Connected[Connected State]
+    
+    Connected --> Mic[Mic Controls]
+    Connected --> Speaker[Speaker Controls]
+    Connected --> Members[Member Volume/Mute]
+    Connected --> Chat[Text Chat]
+    
+    Mic -->|Toggle| MuteMic[Mute/Unmute Mic]
+    Speaker -->|Toggle| MuteSpeaker[Mute/Unmute Speaker]
+    Members -->|Slider| AdjustVolume[Adjust Per-Player Volume]
+    
+    Chat -->|Type + Send| Message[Send Text Message]
+    Message --> Broadcast[Broadcast to Channel]
+    Broadcast --> AllPlayers[All Players Receive]
+    
+    AllPlayers --> Display[Display in Chat Window]
+```
+
+    </script>
+
+    <!-- LOGIC -->
+    <script>
+        const navList = document.getElementById('navList');
+        const contentDiv = document.getElementById('content');
+        const themeSwitch = document.getElementById('themeSwitch');
+
+        // Theme Logic
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeSwitch.checked = savedTheme === 'dark';
+
+        themeSwitch.addEventListener('change', (e) => {
+            const theme = e.target.checked ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        });
+
+        // Collect Docs from Script Tags
+        const docScripts = document.querySelectorAll('script[type="text/markdown"]');
+        const docFiles = Array.from(docScripts).map(script => ({
+            title: script.getAttribute('data-title'),
+            content: script.innerHTML.trim() // innerHTML preserves formatting including backticks
+        }));
+
+        // Render Nav
+        let activeIndex = 0;
+
+        function renderNav() {
+            navList.innerHTML = '';
+            docFiles.forEach((doc, index) => {
+                const li = document.createElement('li');
+                li.className = `nav-item ${index === activeIndex ? 'active' : ''}`;
+                li.textContent = doc.title;
+                li.onclick = () => loadDoc(index);
+                navList.appendChild(li);
+            });
+        }
+
+        // Load Doc
+        function loadDoc(index) {
+            activeIndex = index;
+            renderNav();
+            const docInfo = docFiles[index];
+
+            // We need to decode HTML entities if we used innerHTML (like &lt; for <)
+            // But since we are pasting into a script tag, browsers generally treat it as raw text
+            // However, just to be safe, we use a textarea hack to decode if needed, 
+            // OR simpler: just pass the raw string. Markdown parsers handle it well.
+
+            contentDiv.innerHTML = marked.parse(docInfo.content);
+
+            // Render Mermaid diagrams
+            contentDiv.querySelectorAll('pre code.language-mermaid').forEach((block) => {
+                const mermaidDiv = document.createElement('div');
+                mermaidDiv.className = 'mermaid';
+                mermaidDiv.textContent = block.textContent;
+                block.parentElement.replaceWith(mermaidDiv);
+            });
+            mermaid.run();
+
+            window.scrollTo(0, 0);
+        }
+
+        // Init
+        if (docFiles.length > 0) {
+            renderNav();
+            loadDoc(0);
+        }
+    </script>
+
+</body>
+
+</html>

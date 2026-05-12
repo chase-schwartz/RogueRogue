@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 9993e937c0128a241ab4f52f7cb8562b
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Prefabs/Managers/AuthenticationManager.prefab
+  uploadId: 884090

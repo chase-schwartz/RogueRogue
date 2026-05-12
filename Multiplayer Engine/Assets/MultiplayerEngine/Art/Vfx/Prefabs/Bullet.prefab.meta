@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6e026a320bcd5304b8b84be5d2ddcaa0
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Art/Vfx/Prefabs/Bullet.prefab
+  uploadId: 884090

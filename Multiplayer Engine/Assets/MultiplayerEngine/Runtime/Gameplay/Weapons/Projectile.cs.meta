@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: aad03dfda17bbe642b3706be8c5b4392
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/Weapons/Projectile.cs
+  uploadId: 884090

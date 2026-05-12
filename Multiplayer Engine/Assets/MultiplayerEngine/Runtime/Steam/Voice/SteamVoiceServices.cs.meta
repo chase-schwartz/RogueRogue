@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 0c641cc53e920034abddbb37aa554d5c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Steam/Voice/SteamVoiceServices.cs
+  uploadId: 884090

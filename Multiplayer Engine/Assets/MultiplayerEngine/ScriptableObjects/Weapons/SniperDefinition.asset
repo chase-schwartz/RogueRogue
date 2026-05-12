@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fda333ac83e144bb9c3493b5cdf887, type: 3}
+  m_Name: SniperDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Ignitives.MultiplayerEngine.ShooterWeaponDefinition
+  weaponId: Sniper
+  displayName: AWP
+  icon: {fileID: 21300000, guid: 332d94baf1e0179458206f6013873654, type: 3}
+  fireRate: 1.25
+  projectileSpeed: 1200
+  firingMode: 1
+  pelletCount: 1
+  spreadAngle: 0
+  adsSpreadMultiplier: 0.65
+  damageMultiplier: 5
+  headshotMultiplier: 2
+  magazineSize: 5
+  reserveAmmo: 20
+  reloadDuration: 2.4
+  heldMoveSpeedMultiplier: 1
+  recoilPattern:
+  - {x: 0, y: 1.15}
+  - {x: 0.003, y: 1.3}
+  - {x: -0.003, y: 1.36}
+  recoilHipfireMultiplier: 0.55
+  recoilAdsMultiplier: 1.7
+  recoilTailClimb: 0.02
+  recoilTailWiggle: 0.005
+  bloomHipfirePerShot: 0.196
+  bloomAdsPerShot: 0
+  maxBloom: 0.31875002
+  maxAdsBloom: 0.02
+  cameraRecoilRecoveryScale: 1
+  cameraRecoilRecoveryRate: 0.9
+  recoilRecoveryRate: 4.5
+  recoilResetDelay: 0.8
+  gunfireAudioClip: {fileID: 0}
+  reloadAudioClip: {fileID: 0}

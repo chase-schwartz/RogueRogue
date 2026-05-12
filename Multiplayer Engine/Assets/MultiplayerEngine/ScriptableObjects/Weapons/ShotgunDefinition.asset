@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49fda333ac83e144bb9c3493b5cdf887, type: 3}
+  m_Name: ShotgunDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Ignitives.MultiplayerEngine.ShooterWeaponDefinition
+  weaponId: Shotgun
+  displayName: Winchester
+  icon: {fileID: 21300000, guid: 762131e06799cab4cb382908005c1ce4, type: 3}
+  fireRate: 0.8
+  projectileSpeed: 480
+  firingMode: 1
+  pelletCount: 8
+  spreadAngle: 3.1
+  adsSpreadMultiplier: 0.55
+  damageMultiplier: 0.45
+  headshotMultiplier: 1
+  magazineSize: 6
+  reserveAmmo: 36
+  reloadDuration: 1.8
+  heldMoveSpeedMultiplier: 1
+  recoilPattern:
+  - {x: 0, y: 0.95}
+  - {x: 0.02, y: 1.12}
+  - {x: -0.015, y: 1.2}
+  recoilHipfireMultiplier: 1.05
+  recoilAdsMultiplier: 0.85
+  recoilTailClimb: 0.0209
+  recoilTailWiggle: 0.07727999
+  bloomHipfirePerShot: 0.0224
+  bloomAdsPerShot: 0.004
+  maxBloom: 0.19125001
+  maxAdsBloom: 0.08
+  recoilRecoveryRate: 12
+  recoilResetDelay: 0.3
+  gunfireAudioClip: {fileID: 0}
+  reloadAudioClip: {fileID: 0}

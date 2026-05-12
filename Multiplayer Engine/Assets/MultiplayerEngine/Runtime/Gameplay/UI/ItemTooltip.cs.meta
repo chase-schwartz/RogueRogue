@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 8d74cc5598e4eff4188e56c14c7b6934
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Gameplay/UI/ItemTooltip.cs
+  uploadId: 884090

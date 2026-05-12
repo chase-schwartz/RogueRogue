@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 68e62760a18bbdc4c8c6989326f1889f
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203992
+  packageName: Multiplayer Engine
+  packageVersion: 2.3
+  assetPath: Assets/MultiplayerEngine/Runtime/Core/Utility/CharacterData.cs
+  uploadId: 884090
